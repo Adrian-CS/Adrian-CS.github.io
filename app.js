@@ -26,7 +26,7 @@
       "cat.anki": "Anki",
       "cat.life": "Día a día",
       "cat.tools": "Herramientas y hobbies",
-      "note.demo": "Algunas apps corren en el plan gratuito de Cloudflare y usan APIs con cuota, así que no están abiertas al público. Si quieres verlas en directo, escríbeme y te preparo una demo.",
+      "note.demo": "Algunas apps corren en el plan gratuito de Cloudflare y usan APIs con cuota, así que no están abiertas al público. Si quieres verlas en directo, escríbeme y te preparo una demo. Las capturas y vídeos usan datos inventados y, por derechos de autor, las fotos de productos y portadas se han sustituido por ilustraciones genéricas.",
       "btn.code": "Código",
       "btn.demo": "Probar",
       "btn.watch": "Ver en acción",
@@ -34,6 +34,7 @@
       "gallery.prev": "Anterior",
       "gallery.next": "Siguiente",
       "gallery.note": "Grabado con datos de ejemplo.",
+      "gallery.placeholders": "Por derechos de autor, las imágenes de productos son ilustraciones genéricas.",
       "gallery.appLangs": "La interfaz de esta app está en {langs}.",
       "lang.es": "español", "lang.en": "inglés", "lang.ja": "japonés", "and": "y",
       "badge.private": "Repo privado",
@@ -67,7 +68,7 @@
       "cat.anki": "Anki",
       "cat.life": "Everyday life",
       "cat.tools": "Tools & hobbies",
-      "note.demo": "Some apps run on Cloudflare's free tier and use rate-limited APIs, so they aren't open to the public. If you'd like to see one live, get in touch and I'll set up a demo.",
+      "note.demo": "Some apps run on Cloudflare's free tier and use rate-limited APIs, so they aren't open to the public. If you'd like to see one live, get in touch and I'll set up a demo. Screenshots and videos use made-up data and, for copyright reasons, product photos and covers have been replaced with generic illustrations.",
       "btn.code": "Code",
       "btn.demo": "Try it",
       "btn.watch": "See it in action",
@@ -75,6 +76,7 @@
       "gallery.prev": "Previous",
       "gallery.next": "Next",
       "gallery.note": "Recorded with sample data.",
+      "gallery.placeholders": "For copyright reasons, product images are generic illustrations.",
       "gallery.appLangs": "This app's interface is in {langs} only.",
       "lang.es": "Spanish", "lang.en": "English", "lang.ja": "Japanese", "and": "and",
       "badge.private": "Private repo",
@@ -108,7 +110,7 @@
       "cat.anki": "Anki",
       "cat.life": "暮らし",
       "cat.tools": "ツール・趣味",
-      "note.demo": "一部のアプリはCloudflareの無料枠と利用上限のあるAPIで動いているため、一般公開していません。実際に動くところをご覧になりたい場合は、ご連絡いただければデモをご用意します。",
+      "note.demo": "一部のアプリはCloudflareの無料枠と利用上限のあるAPIで動いているため、一般公開していません。実際に動くところをご覧になりたい場合は、ご連絡いただければデモをご用意します。スクリーンショットと動画は架空のデータを使用しており、著作権に配慮して商品写真や表紙は汎用のイラストに置き換えています。",
       "btn.code": "コード",
       "btn.demo": "試す",
       "btn.watch": "動きを見る",
@@ -116,6 +118,7 @@
       "gallery.prev": "前へ",
       "gallery.next": "次へ",
       "gallery.note": "サンプルデータで録画しています。",
+      "gallery.placeholders": "著作権に配慮し、商品画像は汎用のイラストに置き換えています。",
       "gallery.appLangs": "このアプリの画面は{langs}のみです。",
       "lang.es": "スペイン語", "lang.en": "英語", "lang.ja": "日本語", "and": "と",
       "badge.private": "非公開リポジトリ",
@@ -294,7 +297,10 @@
     g.querySelector("[data-gprev]").setAttribute("aria-label", t("gallery.prev"));
     g.querySelector("[data-gnext]").setAttribute("aria-label", t("gallery.next"));
     const missing = p.appLangs && !p.appLangs.includes(lang);
-    g.querySelector(".g-note").textContent = missing ? t("gallery.appLangs").replace("{langs}", langList(p.appLangs)) : m.video ? t("gallery.note") : "";
+    g.querySelector(".g-note").textContent = [
+      missing ? t("gallery.appLangs").replace("{langs}", langList(p.appLangs)) : m.video ? t("gallery.note") : "",
+      m.placeholders ? t("gallery.placeholders") : "",
+    ].filter(Boolean).join(lang === "ja" ? "" : " ");
     if (!g.open) g.showModal();
     showSlide(0);
   }

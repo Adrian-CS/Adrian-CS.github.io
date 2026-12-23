@@ -11,6 +11,7 @@
  *   media     capturas y vídeo para «Ver en acción» (opcional). {lang} igual que en demo:
  *               { video: "media/x/x-{lang}.mp4", shots: ["media/x/a-{lang}.jpg", …], phone: true }
  *             La primera captura hace de portada en «Destacados».
+ *   media.placeholders  true si las imágenes de productos son ilustraciones genéricas (la galería lo avisa)
  *   appLangs  idiomas de la interfaz de la app si no son los tres. La galería lo avisa y,
  *             si falta el idioma elegido, usa las capturas del primero de la lista.
  *   stack     tecnologías principales
@@ -105,6 +106,7 @@ window.PROJECTS = [
     glyph: "買",
     media: {
       phone: true,
+      placeholders: true,
       video: "media/kaimono/kaimono-{lang}.mp4",
       shots: ["media/kaimono/list-{lang}.jpg", "media/kaimono/category-{lang}.jpg", "media/kaimono/shop-{lang}.jpg"]
     },
@@ -283,6 +285,7 @@ window.PROJECTS = [
     glyph: "札",
     media: {
       phone: true,
+      placeholders: true,
       video: "media/nefuda/nefuda-{lang}.mp4",
       shots: ["media/nefuda/photos-{lang}.jpg", "media/nefuda/series-{lang}.jpg", "media/nefuda/prices-{lang}.jpg", "media/nefuda/alerts-{lang}.jpg"],
     },

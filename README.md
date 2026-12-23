@@ -14,3 +14,9 @@ Portfolio personal en ES / EN / 日本語. HTML + CSS + JS, sin build: GitHub Pa
 - `media/<proyecto>/`: capturas y vídeos por idioma (`*-es`, `*-en`, `*-ja`), grabados en local con datos
   de ejemplo. Se enlazan desde `media:` en `projects.js`.
 - Peso total: unos 5 MB. GitHub Pages admite hasta 1 GB por sitio y unos 100 GB de tráfico al mes.
+
+### Claves de la demo de Kakeibo
+
+La demo guarda sus datos con el prefijo `kakeibo-demo:` y en la base IndexedDB `kakeibo-demo`, separados de
+cualquier otra app del mismo dominio. Si vuelves a generar `demos/kakeibo/`, aplica el mismo cambio al build y
+a `demo-seed.js`.

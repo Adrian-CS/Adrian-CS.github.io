@@ -3,6 +3,7 @@
  *
  *   repo      nombre del repo en github.com/Adrian-CS (se usa para el enlace al código)
  *   private   true = repo privado: se muestra sin enlace al código
+ *   wip       true = en desarrollo (se marca en la ficha)
  *   featured  true = aparece arriba, en «Destacados»
  *   cat       lang | anki | life | tools | archive
  *   glyph     carácter grande que hace de portada cuando no hay captura
@@ -333,6 +334,51 @@ window.PROJECTS = [
     }
   },
 
+  {
+    repo: "ar-flashcards",
+    private: true,
+    cat: "lang",
+    glyph: "看",
+    stack: ["Android", "Java", "Kotlin", "SQLite", "Android Studio"],
+    es: {
+      name: "Japonés con la cámara (TFG)",
+      tagline: "Tarjetas de vocabulario a partir de los carteles que ves por la calle.",
+      body: "Mi trabajo de fin de grado. Haces una foto a un texto en japonés de la vida diaria (un cartel, un póster) y la app reconoce el texto, lo traduce y crea tarjetas de repaso con ese vocabulario, usando realidad aumentada. App Android en Java y Kotlin con base de datos SQLite local; la hice sola, de los requisitos a las pruebas."
+    },
+    en: {
+      name: "Japanese through the camera (thesis)",
+      tagline: "Vocabulary flashcards from the signs you see on the street.",
+      body: "My undergraduate thesis. Take a photo of everyday Japanese text (a sign, a poster) and the app recognises the text, translates it and builds review flashcards from that vocabulary, using augmented reality. Android app in Java and Kotlin with a local SQLite database, built on my own from requirements to testing."
+    },
+    ja: {
+      name: "カメラで学ぶ日本語(卒業制作)",
+      tagline: "街で見かける看板から単語カードを作る学習アプリ。",
+      body: "大学の卒業制作です。看板やポスターなど身の回りの日本語をスマートフォンのカメラで撮影すると、文字を認識・翻訳し、その語彙から復習用の単語カードを自動生成します(拡張現実を活用)。Java・KotlinによるAndroidアプリで、データはSQLiteに保存。要件定義からテストまで一人で担当しました。"
+    }
+  },
+  {
+    repo: "photobook",
+    private: true,
+    wip: true,
+    cat: "life",
+    glyph: "贈",
+    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Cloudflare"],
+    es: {
+      name: "Álbum para regalar",
+      tagline: "Álbumes de fotos para regalar recuerdos y dar las gracias.",
+      body: "Una web para convertir recuerdos y agradecimientos en un regalo: subes fotos, montas un álbum y lo compartes por enlace con la persona a la que va dirigido. Next.js con Supabase para el login, la base de datos y el almacenamiento de las fotos, desplegado en Cloudflare. Todavía en desarrollo."
+    },
+    en: {
+      name: "Gift photo book",
+      tagline: "Photo albums to give memories and say thank you.",
+      body: "A web app that turns memories and thank-yous into a gift: upload photos, build an album and share it by link with the person it's for. Next.js with Supabase for sign-in, the database and photo storage, deployed on Cloudflare. Still in development."
+    },
+    ja: {
+      name: "贈るフォトブック",
+      tagline: "思い出や感謝の気持ちを形にして贈るフォトアルバム。",
+      body: "大切な思い出や感謝の気持ちを贈り物として形にするWebアプリです。写真をアップロードしてアルバムを作り、URLで贈りたい相手に共有できます。Next.jsとSupabase(認証・DB・ストレージ)で開発し、Cloudflareにデプロイ。現在開発中です。"
+    }
+  },
   // ───────────── Herramientas ─────────────
   {
     repo: "otashuchi",

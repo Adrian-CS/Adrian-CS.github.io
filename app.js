@@ -38,6 +38,7 @@
       "gallery.appLangs": "La interfaz de esta app está en {langs}.",
       "lang.es": "español", "lang.en": "inglés", "lang.ja": "japonés", "and": "y",
       "badge.private": "Repo privado",
+      "badge.wip": "En desarrollo",
       "badge.privateTitle": "El código es privado; puedo enseñarlo en una entrevista.",
       "about.title": "Sobre mí",
       "about.body": "<p>Soy Adrián, ingeniero de software full stack. Estudié Ingeniería Informática en la Universidad de La Laguna y desde 2023 he trabajado en España y en Japón. Ahora lidero un equipo de dos personas que desarrolla, en C# (.NET 9) y PostgreSQL, una plataforma interna de flujo de documentos y aprobaciones para una empresa industrial japonesa. Me encargo de los requisitos, del diseño y la implementación, de los manuales y su traducción al inglés y de los informes de avance.</p><p>Antes desarrollé herramientas internas con IA en Python (FastAPI) en Japón y mejoré un ERP hecho con Next.js y Supabase; en España trabajé en aplicaciones web y en un ERP con ASP.NET. Trabajo a diario en japonés (JLPT N1) y en inglés.</p><p>Fuera del trabajo programo las herramientas que me faltan: para estudiar japonés, para llevar las cuentas de casa o para no perderme un evento en Tokio. Me gusta llevarlas de principio a fin: diseñarlas, escribir los tests, desplegarlas y seguir mejorándolas mientras las uso.</p>",
@@ -81,6 +82,7 @@
       "gallery.appLangs": "This app's interface is in {langs} only.",
       "lang.es": "Spanish", "lang.en": "English", "lang.ja": "Japanese", "and": "and",
       "badge.private": "Private repo",
+      "badge.wip": "In development",
       "badge.privateTitle": "The code is private; happy to walk through it in an interview.",
       "about.title": "About me",
       "about.body": "<p>I'm Adrián, a full-stack software engineer. I studied Computer Engineering at the University of La Laguna, and since 2023 I've worked in Spain and in Japan. I currently lead a two-person team building an internal document workflow and approval platform for a Japanese industrial company, in C# (.NET 9) and PostgreSQL. I own the requirements, the design and implementation, the manuals and their English translations, and the progress reports.</p><p>Before that I built internal AI tools in Python (FastAPI) in Japan and improved an ERP built with Next.js and Supabase; in Spain I worked on web applications and an ERP in ASP.NET. I use Japanese (JLPT N1) and English at work every day.</p><p>Outside work I build the tools I'm missing: for studying Japanese, keeping track of household spending, or not missing an event in Tokyo. I like owning them end to end: designing them, writing the tests, deploying them and improving them as I use them.</p>",
@@ -124,6 +126,7 @@
       "gallery.appLangs": "このアプリの画面は{langs}のみです。",
       "lang.es": "スペイン語", "lang.en": "英語", "lang.ja": "日本語", "and": "と",
       "badge.private": "非公開リポジトリ",
+      "badge.wip": "開発中",
       "badge.privateTitle": "コードは非公開です。面接でご説明できます。",
       "about.title": "自己紹介",
       "about.body": "<p>フルスタックのソフトウェアエンジニア、アドリアンです。ラ・ラグーナ大学（スペイン）でコンピューター工学を学び、2023年からスペインと日本で開発に携わってきました。現在は日本の製造業の企業で、書類のワークフローと承認を一元化する社内プラットフォームをC#（.NET 9）とPostgreSQLで開発する2名のチームのリーダーを務めています。要件定義から設計・実装、マニュアルとその英訳、進捗報告まで担当しています。</p><p>これまでに日本ではPython（FastAPI）による社内AIツールの開発やNext.js・Supabase製ERPの改修を、スペインではASP.NETによるWebアプリやERPの開発を経験しました。仕事では毎日、日本語（JLPT N1）と英語を使っています。</p><p>仕事の外では、日本語の勉強、家計の管理、東京のイベントを見逃さないためなど、自分に必要なツールを作っています。設計からテスト、デプロイ、使いながらの改善まで一貫して手がけるのが好きです。</p>",
@@ -173,6 +176,7 @@
     const out = [];
     if (p.media) out.push(`<button type="button" class="link link-btn" data-gallery="${esc(p.repo)}">${playIcon()}${t("btn.watch")}</button>`);
     if (p.demo) out.push(`<a class="link" href="${esc(loc(p.demo))}" target="_blank" rel="noopener">${t("btn.demo")} ↗</a>`);
+    if (p.wip) out.push(`<span class="badge-private">${t("badge.wip")}</span>`);
     if (p.private) {
       out.push(`<span class="badge-private" title="${esc(t("badge.privateTitle"))}">${lockIcon()}${t("badge.private")}</span>`);
     } else {

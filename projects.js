@@ -11,7 +11,8 @@
  *   media     capturas y vídeo para «Ver en acción» (opcional). {lang} igual que en demo:
  *               { video: "media/x/x-{lang}.mp4", shots: ["media/x/a-{lang}.jpg", …], phone: true }
  *             La primera captura hace de portada en «Destacados».
- *   appLangs  idiomas de la interfaz de la app, si no son los tres (la galería lo avisa)
+ *   appLangs  idiomas de la interfaz de la app si no son los tres. La galería lo avisa y,
+ *             si falta el idioma elegido, usa las capturas del primero de la lista.
  *   stack     tecnologías principales
  *   es/en/ja  name (opcional, si cambia por idioma), tagline (una línea), body (2-3 frases)
  */
@@ -269,6 +270,11 @@ window.PROJECTS = [
     repo: "Nefuda",
     cat: "life",
     glyph: "札",
+    media: {
+      phone: true,
+      video: "media/nefuda/nefuda-{lang}.mp4",
+      shots: ["media/nefuda/photos-{lang}.jpg", "media/nefuda/series-{lang}.jpg", "media/nefuda/prices-{lang}.jpg", "media/nefuda/alerts-{lang}.jpg"],
+    },
     stack: ["React", "Cloudflare Workers", "D1", "R2", "Passkeys", "PWA"],
     es: {
       name: "Nefuda",
@@ -290,6 +296,12 @@ window.PROJECTS = [
     repo: "Kajikanri",
     cat: "life",
     glyph: "掃",
+    appLangs: ["es", "ja"],
+    media: {
+      phone: true,
+      video: "media/kaji/kaji-{lang}.mp4",
+      shots: ["media/kaji/today-{lang}.jpg", "media/kaji/tasks-{lang}.jpg", "media/kaji/form-{lang}.jpg", "media/kaji/trash-{lang}.jpg"],
+    },
     stack: ["React", "Cloudflare Workers", "D1", "Cron", "Web Push", "Passkeys"],
     es: {
       name: "Kaji Kanri",

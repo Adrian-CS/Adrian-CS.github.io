@@ -34,7 +34,8 @@
       "gallery.prev": "Anterior",
       "gallery.next": "Siguiente",
       "gallery.note": "Grabado con datos de ejemplo.",
-      "gallery.appEs": "La interfaz de esta app solo está en español.",
+      "gallery.appLangs": "La interfaz de esta app está en {langs}.",
+      "lang.es": "español", "lang.en": "inglés", "lang.ja": "japonés", "and": "y",
       "badge.private": "Repo privado",
       "badge.privateTitle": "El código es privado; puedo enseñarlo en una entrevista.",
       "about.title": "Sobre mí",
@@ -74,7 +75,8 @@
       "gallery.prev": "Previous",
       "gallery.next": "Next",
       "gallery.note": "Recorded with sample data.",
-      "gallery.appEs": "This app's interface is only in Spanish.",
+      "gallery.appLangs": "This app's interface is in {langs} only.",
+      "lang.es": "Spanish", "lang.en": "English", "lang.ja": "Japanese", "and": "and",
       "badge.private": "Private repo",
       "badge.privateTitle": "The code is private; happy to walk through it in an interview.",
       "about.title": "About me",
@@ -114,7 +116,8 @@
       "gallery.prev": "前へ",
       "gallery.next": "次へ",
       "gallery.note": "サンプルデータで録画しています。",
-      "gallery.appEs": "このアプリの画面はスペイン語のみです。",
+      "gallery.appLangs": "このアプリの画面は{langs}のみです。",
+      "lang.es": "スペイン語", "lang.en": "英語", "lang.ja": "日本語", "and": "と",
       "badge.private": "非公開リポジトリ",
       "badge.privateTitle": "コードは非公開です。面接でご説明できます。",
       "about.title": "自己紹介",
@@ -150,7 +153,14 @@
   const txt = p => p[lang] || p.es;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const el = id => document.getElementById(id);
-  const loc = path => path.replace(/\{lang\}/g, lang);
+  // Si la app no tiene el idioma elegido, se enseñan sus capturas en el primero que sí tenga.
+  const appLang = p => (!p || !p.appLangs || p.appLangs.includes(lang) ? lang : p.appLangs[0]);
+  const loc = (path, p) => path.replace(/\{lang\}/g, appLang(p));
+  const langList = codes => {
+    const names = codes.map(c => t("lang." + c));
+    const sep = lang === "ja" ? t("and") : ` ${t("and")} `;
+    return names.length < 2 ? names.join("") : names.slice(0, -1).join(lang === "ja" ? "・" : ", ") + sep + names[names.length - 1];
+  };
 
   // ── Render ───────────────────────────────────────────────────────────
   function links(p) {
@@ -172,7 +182,7 @@
 
   function visual(p, big) {
     const glyphClass = /[\uAC00-\uD7AF]/.test(p.glyph || "") ? "glyph ko" : "glyph";
-    const cover = p.media ? loc(p.media.shots[0]) : p.img;
+    const cover = p.media ? loc(p.media.shots[0], p) : p.img;
     if (cover && big) {
       const open = p.media ? ` data-gallery="${esc(p.repo)}" role="button" tabindex="0" aria-label="${esc(t("btn.watch"))}"` : "";
       const play = p.media && p.media.video ? `<span class="play-badge" aria-hidden="true">${playIcon(22)}</span>` : "";
@@ -274,7 +284,7 @@
     const p = PROJECTS.find(x => x.repo === repo);
     if (!p || !p.media) return;
     const m = p.media;
-    slides = (m.video ? [{ video: loc(m.video), poster: loc(m.shots[0]) }] : []).concat(m.shots.map(s => ({ img: loc(s) })));
+    slides = (m.video ? [{ video: loc(m.video, p), poster: loc(m.shots[0], p) }] : []).concat(m.shots.map(s => ({ img: loc(s, p) })));
     const g = el("gallery");
     g.classList.toggle("is-phone", !!m.phone);
     g.querySelector(".g-title").textContent = txt(p).name || p.repo;
@@ -283,8 +293,8 @@
     g.querySelector("[data-gclose]").setAttribute("aria-label", t("gallery.close"));
     g.querySelector("[data-gprev]").setAttribute("aria-label", t("gallery.prev"));
     g.querySelector("[data-gnext]").setAttribute("aria-label", t("gallery.next"));
-    const onlyEs = p.appLangs && !p.appLangs.includes(lang);
-    g.querySelector(".g-note").textContent = onlyEs ? t("gallery.appEs") : m.video ? t("gallery.note") : "";
+    const missing = p.appLangs && !p.appLangs.includes(lang);
+    g.querySelector(".g-note").textContent = missing ? t("gallery.appLangs").replace("{langs}", langList(p.appLangs)) : m.video ? t("gallery.note") : "";
     if (!g.open) g.showModal();
     showSlide(0);
   }

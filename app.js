@@ -13,9 +13,9 @@
       "hero.title": "Herramientas para aprender idiomas<br>y simplificar el día a día.",
       "hero.lede": "Apps web, PWAs, extensiones y add-ons de Anki. Casi todas nacen de un problema mío y las uso yo mismo; muchas funcionan en español, inglés y japonés.",
       "hero.cta": "Ver proyectos",
-      "stats.projects": "proyectos",
+      "stats.projects": "proyectos personales",
       "stats.langs": "idiomas de trabajo",
-      "stats.free": "de hosting al mes",
+      "stats.jlpt": "en japonés (JLPT)",
       "featured.title": "Destacados",
       "featured.sub": "Los cuatro de los que estoy más orgulloso.",
       "all.title": "Todos los proyectos",
@@ -40,12 +40,12 @@
       "badge.private": "Repo privado",
       "badge.privateTitle": "El código es privado; puedo enseñarlo en una entrevista.",
       "about.title": "Sobre mí",
-      "about.body": "<p>Soy Adrián, desarrollador español que vive y trabaja en Japón, en japonés. Programo sobre todo las herramientas que me faltan: para estudiar japonés (y algo de coreano), para llevar las cuentas de casa o para no perderme un evento en Tokio.</p><p>Me gusta llevar los proyectos de principio a fin: diseñar, escribir los tests, desplegar y seguir usándolos y mejorándolos. Ahora mismo me estoy formando en cloud híbrido con AWS.</p>",
+      "about.body": "<p>Soy Adrián, ingeniero de software full stack. Estudié Ingeniería Informática en la Universidad de La Laguna y desde 2023 he trabajado en España y en Japón. Ahora lidero un equipo de dos personas que desarrolla, en C# (.NET 9) y PostgreSQL, una plataforma interna de flujo de documentos y aprobaciones para una empresa industrial japonesa. Me encargo de los requisitos, del diseño y la implementación, de los manuales y su traducción al inglés y de los informes de avance.</p><p>Antes desarrollé herramientas internas con IA en Python (FastAPI) en Japón y mejoré un ERP hecho con Next.js y Supabase; en España trabajé en aplicaciones web y en un ERP con ASP.NET. Trabajo a diario en japonés (JLPT N1) y en inglés.</p><p>Fuera del trabajo programo las herramientas que me faltan: para estudiar japonés, para llevar las cuentas de casa o para no perderme un evento en Tokio. Me gusta llevarlas de principio a fin: diseñarlas, escribir los tests, desplegarlas y seguir mejorándolas mientras las uso.</p>",
       "about.how": "Cómo trabajo",
       "about.principles": "<li><strong>Coste cero.</strong> Casi todo corre en el plan gratuito de Cloudflare o en GitHub Pages.</li><li><strong>Local-first y offline.</strong> Los datos se quedan en el dispositivo siempre que se pueda.</li><li><strong>Tests antes de desplegar.</strong> Si no pasan los tests y el typecheck, no se publica.</li><li><strong>Multilingüe desde el principio.</strong> Español, inglés y japonés, sin textos sueltos en el código.</li>",
       "about.stack": "Con qué trabajo",
       "about.langs": "Idiomas",
-      "about.langsList": "<li><span>Español</span><em>nativo</em></li><li><span>Japonés</span><em>uso diario en el trabajo</em></li><li><span>Inglés</span><em>avanzado</em></li><li><span>Coreano</span><em>básico (A1–A2)</em></li>",
+      "about.langsList": "<li><span>Español</span><em>nativo</em></li><li><span>Japonés</span><em>JLPT N1 · uso diario en el trabajo</em></li><li><span>Inglés</span><em>uso diario en el trabajo · Cambridge FCE</em></li><li><span>Coreano</span><em>básico (A1–A2)</em></li>",
       "footer.note": "Hecho a mano, sin frameworks · alojado en GitHub Pages"
     },
     en: {
@@ -55,9 +55,9 @@
       "hero.title": "Tools for learning languages<br>and making everyday life simpler.",
       "hero.lede": "Web apps, PWAs, browser extensions and Anki add-ons. Most of them started as a problem of my own and I use them myself; many work in Spanish, English and Japanese.",
       "hero.cta": "See projects",
-      "stats.projects": "projects",
+      "stats.projects": "personal projects",
       "stats.langs": "working languages",
-      "stats.free": "monthly hosting cost",
+      "stats.jlpt": "Japanese (JLPT)",
       "featured.title": "Featured",
       "featured.sub": "The four I'm proudest of.",
       "all.title": "All projects",
@@ -82,12 +82,12 @@
       "badge.private": "Private repo",
       "badge.privateTitle": "The code is private; happy to walk through it in an interview.",
       "about.title": "About me",
-      "about.body": "<p>I'm Adrián, a Spanish developer living and working in Japan, in Japanese. I mostly build the tools I'm missing: for studying Japanese (and a bit of Korean), for keeping track of household spending, or for not missing an event in Tokyo.</p><p>I like owning a project end to end: designing it, writing the tests, deploying it, and then using and improving it. I'm currently training in hybrid cloud with AWS.</p>",
+      "about.body": "<p>I'm Adrián, a full-stack software engineer. I studied Computer Engineering at the University of La Laguna, and since 2023 I've worked in Spain and in Japan. I currently lead a two-person team building an internal document workflow and approval platform for a Japanese industrial company, in C# (.NET 9) and PostgreSQL. I own the requirements, the design and implementation, the manuals and their English translations, and the progress reports.</p><p>Before that I built internal AI tools in Python (FastAPI) in Japan and improved an ERP built with Next.js and Supabase; in Spain I worked on web applications and an ERP in ASP.NET. I use Japanese (JLPT N1) and English at work every day.</p><p>Outside work I build the tools I'm missing: for studying Japanese, keeping track of household spending, or not missing an event in Tokyo. I like owning them end to end: designing them, writing the tests, deploying them and improving them as I use them.</p>",
       "about.how": "How I work",
       "about.principles": "<li><strong>Zero cost.</strong> Almost everything runs on Cloudflare's free tier or GitHub Pages.</li><li><strong>Local-first and offline.</strong> Data stays on the device whenever possible.</li><li><strong>Tests before deploys.</strong> If tests and type checks don't pass, nothing ships.</li><li><strong>Multilingual from day one.</strong> Spanish, English and Japanese, with no hard-coded strings.</li>",
       "about.stack": "What I work with",
       "about.langs": "Languages",
-      "about.langsList": "<li><span>Spanish</span><em>native</em></li><li><span>Japanese</span><em>daily use at work</em></li><li><span>English</span><em>advanced</em></li><li><span>Korean</span><em>basic (A1–A2)</em></li>",
+      "about.langsList": "<li><span>Spanish</span><em>native</em></li><li><span>Japanese</span><em>JLPT N1 · daily at work</em></li><li><span>English</span><em>daily at work · Cambridge FCE</em></li><li><span>Korean</span><em>basic (A1–A2)</em></li>",
       "footer.note": "Hand-made, no frameworks · hosted on GitHub Pages"
     },
     ja: {
@@ -97,9 +97,9 @@
       "hero.title": "語学学習と毎日の暮らしを<br>もっとシンプルにするツール。",
       "hero.lede": "Webアプリ、PWA、ブラウザ拡張、Ankiアドオンを作っています。ほとんどが自分の困りごとから生まれ、自分でも使っています。多くはスペイン語・英語・日本語に対応しています。",
       "hero.cta": "プロジェクトを見る",
-      "stats.projects": "プロジェクト",
+      "stats.projects": "個人開発プロジェクト",
       "stats.langs": "仕事で使える言語",
-      "stats.free": "月々のホスティング費用",
+      "stats.jlpt": "日本語能力試験",
       "featured.title": "注目のプロジェクト",
       "featured.sub": "特に気に入っている4つ。",
       "all.title": "すべてのプロジェクト",
@@ -124,20 +124,20 @@
       "badge.private": "非公開リポジトリ",
       "badge.privateTitle": "コードは非公開です。面接でご説明できます。",
       "about.title": "自己紹介",
-      "about.body": "<p>スペイン出身のエンジニア、アドリアンです。日本に住み、日本語で仕事をしています。日本語(と少し韓国語)の勉強、家計の管理、東京のイベントを見逃さないためなど、自分に必要なツールを主に作っています。</p><p>設計からテスト、デプロイ、そして実際に使いながらの改善まで、一貫して手がけるのが好きです。現在はAWSを使ったハイブリッドクラウドを学んでいます。</p>",
+      "about.body": "<p>フルスタックのソフトウェアエンジニア、アドリアンです。ラ・ラグーナ大学（スペイン）でコンピューター工学を学び、2023年からスペインと日本で開発に携わってきました。現在は日本の製造業の企業で、書類のワークフローと承認を一元化する社内プラットフォームをC#（.NET 9）とPostgreSQLで開発する2名のチームのリーダーを務めています。要件定義から設計・実装、マニュアルとその英訳、進捗報告まで担当しています。</p><p>これまでに日本ではPython（FastAPI）による社内AIツールの開発やNext.js・Supabase製ERPの改修を、スペインではASP.NETによるWebアプリやERPの開発を経験しました。仕事では毎日、日本語（JLPT N1）と英語を使っています。</p><p>仕事の外では、日本語の勉強、家計の管理、東京のイベントを見逃さないためなど、自分に必要なツールを作っています。設計からテスト、デプロイ、使いながらの改善まで一貫して手がけるのが好きです。</p>",
       "about.how": "大切にしていること",
       "about.principles": "<li><strong>コストゼロ。</strong>ほぼすべてCloudflareの無料枠かGitHub Pagesで動いています。</li><li><strong>ローカルファースト・オフライン対応。</strong>データはできる限り端末内に保存します。</li><li><strong>デプロイ前にテスト。</strong>テストと型チェックが通らなければ公開しません。</li><li><strong>最初から多言語対応。</strong>スペイン語・英語・日本語。文言はコードに直書きしません。</li>",
       "about.stack": "使っている技術",
       "about.langs": "言語",
-      "about.langsList": "<li><span>スペイン語</span><em>ネイティブ</em></li><li><span>日本語</span><em>仕事で毎日使用</em></li><li><span>英語</span><em>上級</em></li><li><span>韓国語</span><em>初級(A1〜A2)</em></li>",
+      "about.langsList": "<li><span>スペイン語</span><em>ネイティブ</em></li><li><span>日本語</span><em>JLPT N1・仕事で毎日使用</em></li><li><span>英語</span><em>仕事で毎日使用・Cambridge FCE</em></li><li><span>韓国語</span><em>初級(A1〜A2)</em></li>",
       "footer.note": "フレームワークなしの手作り · GitHub Pagesで公開"
     }
   };
 
   const ABOUT_STACK = [
-    "TypeScript", "React", "Next.js", "Vite", "Tailwind",
+    "C# · .NET", "TypeScript", "React", "Next.js", "Python · FastAPI", "PostgreSQL", "Supabase",
     "Cloudflare Workers / D1 / R2", "PWA · Service Workers", "IndexedDB",
-    "Vitest · Playwright", "Python", "Chrome extensions", "AWS", "Git · GitHub Actions"
+    "Vitest · Playwright", "Chrome extensions", "Git · GitHub Actions"
   ];
 
   const CATS = ["all", "lang", "anki", "life", "tools"];
@@ -240,7 +240,7 @@
     el("stats").innerHTML = [
       [PROJECTS.length, t("stats.projects")],
       [3, t("stats.langs")],
-      ["0 €", t("stats.free")]
+      ["N1", t("stats.jlpt")]
     ].map(([n, l]) => `<li><strong>${n}</strong><span>${l}</span></li>`).join("");
 
     el("featured-grid").innerHTML = featured.map(featuredCard).join("");

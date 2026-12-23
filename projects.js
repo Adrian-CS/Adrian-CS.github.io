@@ -310,7 +310,6 @@ window.PROJECTS = [
     repo: "Kajikanri",
     cat: "life",
     glyph: "掃",
-    appLangs: ["es", "ja"],
     media: {
       phone: true,
       video: "media/kaji/kaji-{lang}.mp4",
@@ -320,17 +319,17 @@ window.PROJECTS = [
     es: {
       name: "Kaji Kanri",
       tagline: "Tareas de limpieza de casa por frecuencia, con avisos discretos.",
-      body: "«Baño cada 7 días» cuenta desde la última vez que se hizo, no desde un día fijo. Envía como mucho un resumen al día por Web Push y nada si no hay nada pendiente. Sin puntos ni rachas. En español y japonés y dentro del plan gratuito de Cloudflare."
+      body: "«Baño cada 7 días» cuenta desde la última vez que se hizo, no desde un día fijo. Envía como mucho un resumen al día por Web Push y nada si no hay nada pendiente. Sin puntos ni rachas. En español, inglés y japonés, y dentro del plan gratuito de Cloudflare."
     },
     en: {
       name: "Kaji Kanri",
       tagline: "Frequency-based house chores with quiet reminders.",
-      body: "“Bathroom every 7 days” counts from the last time it was done, not from a fixed weekday. It sends at most one daily summary by Web Push, and nothing when nothing is due. No points, no streaks. Spanish and Japanese, on Cloudflare's free tier."
+      body: "“Bathroom every 7 days” counts from the last time it was done, not from a fixed weekday. It sends at most one daily summary by Web Push, and nothing when nothing is due. No points, no streaks. Spanish, English and Japanese, on Cloudflare's free tier."
     },
     ja: {
       name: "家事管理",
       tagline: "頻度ベースの家事リスト。通知は控えめ。",
-      body: "「お風呂掃除は7日ごと」を固定の曜日ではなく、前回やった日から数えます。Web Pushの通知は1日1回のまとめまで、やることがなければ何も送りません。ポイントや連続記録はなし。スペイン語・日本語対応、Cloudflare無料枠で動作。"
+      body: "「お風呂掃除は7日ごと」を固定の曜日ではなく、前回やった日から数えます。Web Pushの通知は1日1回のまとめまで、やることがなければ何も送りません。ポイントや連続記録はなし。スペイン語・英語・日本語対応、Cloudflare無料枠で動作。"
     }
   },
 
@@ -340,11 +339,10 @@ window.PROJECTS = [
     private: true,
     cat: "tools",
     glyph: "報",
-    appLangs: ["es"],
     media: {
       phone: true,
       video: "media/events/events-{lang}.mp4",
-      shots: ["media/events/events.jpg", "media/events/tab-keywords.jpg", "media/events/tab-sources.jpg"],
+      shots: ["media/events/events-{lang}.jpg", "media/events/tab-keywords-{lang}.jpg", "media/events/tab-sources-{lang}.jpg"],
     },
     stack: ["Cloudflare Workers", "Cron Triggers", "D1", "Workers AI", "Web Push", "iCal"],
     es: {
@@ -368,7 +366,6 @@ window.PROJECTS = [
     private: true,
     cat: "tools",
     glyph: "✈",
-    appLangs: ["es", "ja"],
     media: {
       video: "media/flight/flight-{lang}.mp4",
       shots: ["media/flight/watch-{lang}.jpg", "media/flight/matrix-{lang}.jpg", "media/flight/home-{lang}.jpg", "media/flight/edit-{lang}.jpg"],

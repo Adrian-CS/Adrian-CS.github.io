@@ -34,6 +34,7 @@
       "gallery.prev": "Anterior",
       "gallery.next": "Siguiente",
       "gallery.note": "Grabado con datos de ejemplo.",
+      "gallery.appEs": "La interfaz de esta app solo está en español.",
       "badge.private": "Repo privado",
       "badge.privateTitle": "El código es privado; puedo enseñarlo en una entrevista.",
       "about.title": "Sobre mí",
@@ -73,6 +74,7 @@
       "gallery.prev": "Previous",
       "gallery.next": "Next",
       "gallery.note": "Recorded with sample data.",
+      "gallery.appEs": "This app's interface is only in Spanish.",
       "badge.private": "Private repo",
       "badge.privateTitle": "The code is private; happy to walk through it in an interview.",
       "about.title": "About me",
@@ -112,6 +114,7 @@
       "gallery.prev": "前へ",
       "gallery.next": "次へ",
       "gallery.note": "サンプルデータで録画しています。",
+      "gallery.appEs": "このアプリの画面はスペイン語のみです。",
       "badge.private": "非公開リポジトリ",
       "badge.privateTitle": "コードは非公開です。面接でご説明できます。",
       "about.title": "自己紹介",
@@ -280,7 +283,8 @@
     g.querySelector("[data-gclose]").setAttribute("aria-label", t("gallery.close"));
     g.querySelector("[data-gprev]").setAttribute("aria-label", t("gallery.prev"));
     g.querySelector("[data-gnext]").setAttribute("aria-label", t("gallery.next"));
-    g.querySelector(".g-note").textContent = t("gallery.note");
+    const onlyEs = p.appLangs && !p.appLangs.includes(lang);
+    g.querySelector(".g-note").textContent = onlyEs ? t("gallery.appEs") : m.video ? t("gallery.note") : "";
     if (!g.open) g.showModal();
     showSlide(0);
   }

@@ -11,6 +11,7 @@
  *   media     capturas y vídeo para «Ver en acción» (opcional). {lang} igual que en demo:
  *               { video: "media/x/x-{lang}.mp4", shots: ["media/x/a-{lang}.jpg", …], phone: true }
  *             La primera captura hace de portada en «Destacados».
+ *   appLangs  idiomas de la interfaz de la app, si no son los tres (la galería lo avisa)
  *   stack     tecnologías principales
  *   es/en/ja  name (opcional, si cambia por idioma), tagline (una línea), body (2-3 frases)
  */
@@ -129,22 +130,24 @@ window.PROJECTS = [
     repo: "Mahjongrenshu",
     cat: "tools",
     glyph: "牌",
-    img: "img/mahjong.jpg",
+    demo: "demos/nanikiru/",
+    appLangs: ["es"],
+    media: { shots: ["media/nanikiru/hand.jpg", "media/nanikiru/result.jpg", "media/nanikiru/match.jpg", "media/nanikiru/lessons.jpg"] },
     stack: ["Next.js", "TypeScript", "Vitest", "Cloudflare Pages + D1"],
     es: {
       name: "Nanikiru Trainer",
       tagline: "Entrenador de eficiencia para riichi mahjong.",
-      body: "Genera manos de 14 fichas y compara tu descarte con el óptimo (mínimo shanten y, a igualdad, máximo ukeire). El motor de shanten es propio, de unas 150 líneas, y está validado contra una librería de referencia en miles de manos aleatorias. Incluye lecciones y repaso de fallos."
+      body: "Genera manos de 14 fichas y compara tu descarte con el óptimo (mínimo shanten y, a igualdad, máximo ukeire). El motor de shanten es propio, de unas 150 líneas, y está validado contra una librería de referencia en miles de manos aleatorias. Incluye lecciones, repaso de fallos, contrarreloj y partidas contra la máquina."
     },
     en: {
       name: "Nanikiru Trainer",
       tagline: "Tile-efficiency trainer for riichi mahjong.",
-      body: "Deals 14-tile hands and checks your discard against the optimal one (lowest shanten, then highest ukeire). The shanten engine is hand-written in about 150 lines and validated against a reference library on thousands of random hands. Includes lessons and mistake review."
+      body: "Deals 14-tile hands and checks your discard against the optimal one (lowest shanten, then highest ukeire). The shanten engine is hand-written in about 150 lines and validated against a reference library on thousands of random hands. Includes lessons, mistake review, a timed mode and full games against the computer."
     },
     ja: {
       name: "何切るトレーナー",
       tagline: "リーチ麻雀の牌効率トレーナー。",
-      body: "14枚の手牌を配り、選んだ打牌を最適解(向聴数最小、同じなら受け入れ最大)と比較します。向聴数エンジンは約150行の自作で、数千のランダム手牌で参照ライブラリと照合済み。レッスンと間違いの復習機能付き。"
+      body: "14枚の手牌を配り、選んだ打牌を最適解(向聴数最小、同じなら受け入れ最大)と比較します。向聴数エンジンは約150行の自作で、数千のランダム手牌で参照ライブラリと照合済み。レッスン、間違いの復習、早切り、CPU対戦も搭載。"
     }
   },
   // ───────────── Idiomas ─────────────
@@ -174,6 +177,9 @@ window.PROJECTS = [
     repo: "flick-renshu",
     cat: "lang",
     glyph: "あ",
+    demo: "demos/flick/libre/",
+    appLangs: ["es"],
+    media: { phone: true, shots: ["media/flick/keyboard.jpg"] },
     stack: ["Next.js", "TypeScript", "PWA offline", "IndexedDB"],
     es: {
       name: "Flick Renshū",
@@ -351,6 +357,9 @@ window.PROJECTS = [
     repo: "sight-read-trainer",
     cat: "tools",
     glyph: "♪",
+    demo: "demos/sightread/",
+    appLangs: ["es"],
+    media: { shots: ["media/sightread/lesson.jpg", "media/sightread/course.jpg", "media/sightread/home.jpg"] },
     stack: ["Next.js", "TypeScript", "Web MIDI", "Web Audio", "OpenSheetMusicDisplay"],
     es: {
       name: "Sightread Trainer",

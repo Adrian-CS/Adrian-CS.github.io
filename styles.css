@@ -303,3 +303,5 @@ html[lang="ja"] .about-body h3 { text-transform: none; letter-spacing: .1em; }
   .g-head { flex-wrap: wrap; row-gap: 4px; }
   .g-note { order: 3; flex-basis: 100%; font-size: 12px; }
 }
+
+.contact-note { color: var(--muted); font-size: 13px; margin: 10px 0 0; }

@@ -45,6 +45,7 @@
       "about.principles": "<li><strong>Coste cero.</strong> Casi todo corre en el plan gratuito de Cloudflare o en GitHub Pages.</li><li><strong>Local-first y offline.</strong> Los datos se quedan en el dispositivo siempre que se pueda.</li><li><strong>Tests antes de desplegar.</strong> Si no pasan los tests y el typecheck, no se publica.</li><li><strong>Multilingüe desde el principio.</strong> Español, inglés y japonés, sin textos sueltos en el código.</li>",
       "about.stack": "Con qué trabajo",
       "about.langs": "Idiomas",
+      "about.contactNote": "Email solo para ofertas de trabajo y propuestas profesionales.",
       "about.langsList": "<li><span>Español</span><em>nativo</em></li><li><span>Japonés</span><em>JLPT N1 · uso diario en el trabajo</em></li><li><span>Inglés</span><em>uso diario en el trabajo · Cambridge FCE</em></li><li><span>Coreano</span><em>básico (A1–A2)</em></li>",
       "footer.note": "Hecho a mano, sin frameworks · alojado en GitHub Pages"
     },
@@ -87,6 +88,7 @@
       "about.principles": "<li><strong>Zero cost.</strong> Almost everything runs on Cloudflare's free tier or GitHub Pages.</li><li><strong>Local-first and offline.</strong> Data stays on the device whenever possible.</li><li><strong>Tests before deploys.</strong> If tests and type checks don't pass, nothing ships.</li><li><strong>Multilingual from day one.</strong> Spanish, English and Japanese, with no hard-coded strings.</li>",
       "about.stack": "What I work with",
       "about.langs": "Languages",
+      "about.contactNote": "Email for job offers and professional enquiries only.",
       "about.langsList": "<li><span>Spanish</span><em>native</em></li><li><span>Japanese</span><em>JLPT N1 · daily at work</em></li><li><span>English</span><em>daily at work · Cambridge FCE</em></li><li><span>Korean</span><em>basic (A1–A2)</em></li>",
       "footer.note": "Hand-made, no frameworks · hosted on GitHub Pages"
     },
@@ -129,6 +131,7 @@
       "about.principles": "<li><strong>コストゼロ。</strong>ほぼすべてCloudflareの無料枠かGitHub Pagesで動いています。</li><li><strong>ローカルファースト・オフライン対応。</strong>データはできる限り端末内に保存します。</li><li><strong>デプロイ前にテスト。</strong>テストと型チェックが通らなければ公開しません。</li><li><strong>最初から多言語対応。</strong>スペイン語・英語・日本語。文言はコードに直書きしません。</li>",
       "about.stack": "使っている技術",
       "about.langs": "言語",
+      "about.contactNote": "メールは求人・お仕事のご相談のみでお願いします。",
       "about.langsList": "<li><span>スペイン語</span><em>ネイティブ</em></li><li><span>日本語</span><em>JLPT N1・仕事で毎日使用</em></li><li><span>英語</span><em>仕事で毎日使用・Cambridge FCE</em></li><li><span>韓国語</span><em>初級(A1〜A2)</em></li>",
       "footer.note": "フレームワークなしの手作り · GitHub Pagesで公開"
     }
@@ -257,6 +260,9 @@
       return `<li><a href="${GH + p.repo}" target="_blank" rel="noopener"><strong>${esc(d.name)}</strong></a><span>${esc(d.tagline)}</span><em>${p.stack.map(esc).join(" · ")}</em></li>`;
     }).join("");
 
+    // El correo se monta aquí para que no esté entero en el HTML (menos spam de robots).
+    const mail = ["adorianfureitasu", "gmail.com"].join("@");
+    el("mail-link").href = "mailto:" + mail;
     el("about-stack").innerHTML = ABOUT_STACK.map(s => `<li>${esc(s)}</li>`).join("");
   }
 

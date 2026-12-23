@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adrián · Proyectos</title>
+  <meta name="description" content="Portfolio de Adrián: apps para aprender idiomas, add-ons de Anki y herramientas para el día a día.">
+  <meta property="og:title" content="Adrián · Proyectos">
+  <meta property="og:description" content="Apps para aprender idiomas, add-ons de Anki y herramientas para el día a día.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23c8402a'/><text x='32' y='45' font-size='38' text-anchor='middle' fill='white' font-family='serif'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Inicio">
+        <span class="brand-mark">A</span>
+        <span class="brand-name">Adrián</span>
+      </a>
+      <nav class="nav">
+        <a href="#featured" data-i18n="nav.projects">Proyectos</a>
+        <a href="#about" data-i18n="nav.about">Sobre mí</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma / Language / 言語">
+        <button type="button" data-lang="es">ES</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="ja">日本語</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="eyebrow" data-i18n="hero.eyebrow">Portfolio de proyectos</p>
+      <h1 data-i18n-html="hero.title">Herramientas para aprender idiomas<br>y simplificar el día a día.</h1>
+      <p class="lede" data-i18n="hero.lede"></p>
+      <ul class="stats" id="stats"></ul>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#featured" data-i18n="hero.cta">Ver proyectos</a>
+        <a class="btn" href="https://github.com/Adrian-CS" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </section>
+
+    <section id="featured" class="wrap section">
+      <div class="section-head">
+        <h2 data-i18n="featured.title">Destacados</h2>
+        <p data-i18n="featured.sub"></p>
+      </div>
+      <div class="featured-grid" id="featured-grid"></div>
+    </section>
+
+    <section id="all" class="wrap section">
+      <div class="section-head">
+        <h2 data-i18n="all.title">Todos los proyectos</h2>
+        <div class="filters" id="filters" role="tablist"></div>
+      </div>
+      <div class="card-grid" id="card-grid"></div>
+    </section>
+
+    <section id="archive" class="wrap section">
+      <div class="section-head">
+        <h2 data-i18n="archive.title">Archivo</h2>
+        <p data-i18n="archive.sub"></p>
+      </div>
+      <ul class="archive-list" id="archive-list"></ul>
+    </section>
+
+    <section id="about" class="wrap section about">
+      <div class="about-side">
+        <div class="about-glyph" aria-hidden="true">学</div>
+      </div>
+      <div class="about-body">
+        <h2 data-i18n="about.title">Sobre mí</h2>
+        <div data-i18n-html="about.body"></div>
+        <h3 data-i18n="about.how">Cómo trabajo</h3>
+        <ul class="principles" data-i18n-html="about.principles"></ul>
+        <h3 data-i18n="about.stack">Con qué trabajo</h3>
+        <ul class="chips" id="about-stack"></ul>
+        <h3 data-i18n="about.langs">Idiomas</h3>
+        <ul class="langs-list" data-i18n-html="about.langsList"></ul>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://github.com/Adrian-CS" target="_blank" rel="noopener">GitHub ↗</a>
+          <!-- Añade aquí tu LinkedIn o correo, por ejemplo:
+          <a class="btn" href="https://www.linkedin.com/in/TU-USUARIO" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="mailto:TU@CORREO">Email</a>
+          -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Adrián</span>
+      <span data-i18n="footer.note">Hecho a mano, sin frameworks · alojado en GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

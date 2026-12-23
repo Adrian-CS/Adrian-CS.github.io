@@ -1,0 +1,241 @@
+(function () {
+  "use strict";
+
+  const GH = "https://github.com/Adrian-CS/";
+  const LANGS = ["es", "en", "ja"];
+
+  // ── Textos de la interfaz ────────────────────────────────────────────
+  const UI = {
+    es: {
+      "nav.projects": "Proyectos",
+      "nav.about": "Sobre mí",
+      "hero.eyebrow": "Portfolio de proyectos",
+      "hero.title": "Herramientas para aprender idiomas<br>y simplificar el día a día.",
+      "hero.lede": "Apps web, PWAs, extensiones y add-ons de Anki. Casi todas nacen de un problema mío y las uso yo mismo; muchas funcionan en español, inglés y japonés.",
+      "hero.cta": "Ver proyectos",
+      "stats.projects": "proyectos",
+      "stats.langs": "idiomas que uso",
+      "stats.free": "de hosting al mes",
+      "featured.title": "Destacados",
+      "featured.sub": "Los cuatro de los que estoy más orgulloso.",
+      "all.title": "Todos los proyectos",
+      "archive.title": "Archivo",
+      "archive.sub": "Proyectos antiguos, de cuando empezaba.",
+      "cat.all": "Todos",
+      "cat.lang": "Idiomas",
+      "cat.anki": "Anki",
+      "cat.life": "Día a día",
+      "cat.tools": "Herramientas y hobbies",
+      "btn.code": "Código",
+      "btn.demo": "Probar",
+      "badge.private": "Repo privado",
+      "badge.privateTitle": "El código es privado; puedo enseñarlo en una entrevista.",
+      "about.title": "Sobre mí",
+      "about.body": "<p>Soy Adrián, desarrollador español que vive y trabaja en Japón, en japonés. Programo sobre todo las herramientas que me faltan: para estudiar japonés y coreano, para llevar las cuentas de casa o para no perderme un evento en Tokio.</p><p>Me gusta llevar los proyectos de principio a fin: diseñar, escribir los tests, desplegar y seguir usándolos y mejorándolos. Ahora mismo me estoy formando en cloud híbrido con AWS.</p>",
+      "about.how": "Cómo trabajo",
+      "about.principles": "<li><strong>Coste cero.</strong> Casi todo corre en el plan gratuito de Cloudflare o en GitHub Pages.</li><li><strong>Local-first y offline.</strong> Los datos se quedan en el dispositivo siempre que se pueda.</li><li><strong>Tests antes de desplegar.</strong> Si no pasan los tests y el typecheck, no se publica.</li><li><strong>Multilingüe desde el principio.</strong> Español, inglés y japonés, sin textos sueltos en el código.</li>",
+      "about.stack": "Con qué trabajo",
+      "about.langs": "Idiomas",
+      "about.langsList": "<li><span>Español</span><em>nativo</em></li><li><span>Japonés</span><em>uso diario en el trabajo</em></li><li><span>Inglés</span><em>avanzado</em></li><li><span>Coreano</span><em>aprendiendo</em></li>",
+      "footer.note": "Hecho a mano, sin frameworks · alojado en GitHub Pages"
+    },
+    en: {
+      "nav.projects": "Projects",
+      "nav.about": "About",
+      "hero.eyebrow": "Project portfolio",
+      "hero.title": "Tools for learning languages<br>and making everyday life simpler.",
+      "hero.lede": "Web apps, PWAs, browser extensions and Anki add-ons. Most of them started as a problem of my own and I use them myself; many work in Spanish, English and Japanese.",
+      "hero.cta": "See projects",
+      "stats.projects": "projects",
+      "stats.langs": "languages I use",
+      "stats.free": "monthly hosting cost",
+      "featured.title": "Featured",
+      "featured.sub": "The four I'm proudest of.",
+      "all.title": "All projects",
+      "archive.title": "Archive",
+      "archive.sub": "Older projects from when I was starting out.",
+      "cat.all": "All",
+      "cat.lang": "Languages",
+      "cat.anki": "Anki",
+      "cat.life": "Everyday life",
+      "cat.tools": "Tools & hobbies",
+      "btn.code": "Code",
+      "btn.demo": "Try it",
+      "badge.private": "Private repo",
+      "badge.privateTitle": "The code is private; happy to walk through it in an interview.",
+      "about.title": "About me",
+      "about.body": "<p>I'm Adrián, a Spanish developer living and working in Japan, in Japanese. I mostly build the tools I'm missing: for studying Japanese and Korean, for keeping track of household spending, or for not missing an event in Tokyo.</p><p>I like owning a project end to end: designing it, writing the tests, deploying it, and then using and improving it. I'm currently training in hybrid cloud with AWS.</p>",
+      "about.how": "How I work",
+      "about.principles": "<li><strong>Zero cost.</strong> Almost everything runs on Cloudflare's free tier or GitHub Pages.</li><li><strong>Local-first and offline.</strong> Data stays on the device whenever possible.</li><li><strong>Tests before deploys.</strong> If tests and type checks don't pass, nothing ships.</li><li><strong>Multilingual from day one.</strong> Spanish, English and Japanese, with no hard-coded strings.</li>",
+      "about.stack": "What I work with",
+      "about.langs": "Languages",
+      "about.langsList": "<li><span>Spanish</span><em>native</em></li><li><span>Japanese</span><em>daily use at work</em></li><li><span>English</span><em>advanced</em></li><li><span>Korean</span><em>learning</em></li>",
+      "footer.note": "Hand-made, no frameworks · hosted on GitHub Pages"
+    },
+    ja: {
+      "nav.projects": "プロジェクト",
+      "nav.about": "自己紹介",
+      "hero.eyebrow": "ポートフォリオ",
+      "hero.title": "語学学習と毎日の暮らしを<br>もっとシンプルにするツール。",
+      "hero.lede": "Webアプリ、PWA、ブラウザ拡張、Ankiアドオンを作っています。ほとんどが自分の困りごとから生まれ、自分でも使っています。多くはスペイン語・英語・日本語に対応しています。",
+      "hero.cta": "プロジェクトを見る",
+      "stats.projects": "プロジェクト",
+      "stats.langs": "使う言語",
+      "stats.free": "月々のホスティング費用",
+      "featured.title": "注目のプロジェクト",
+      "featured.sub": "特に気に入っている4つ。",
+      "all.title": "すべてのプロジェクト",
+      "archive.title": "アーカイブ",
+      "archive.sub": "始めたばかりの頃の古いプロジェクト。",
+      "cat.all": "すべて",
+      "cat.lang": "語学",
+      "cat.anki": "Anki",
+      "cat.life": "暮らし",
+      "cat.tools": "ツール・趣味",
+      "btn.code": "コード",
+      "btn.demo": "試す",
+      "badge.private": "非公開リポジトリ",
+      "badge.privateTitle": "コードは非公開です。面接でご説明できます。",
+      "about.title": "自己紹介",
+      "about.body": "<p>スペイン出身のエンジニア、アドリアンです。日本に住み、日本語で仕事をしています。日本語や韓国語の勉強、家計の管理、東京のイベントを見逃さないためなど、自分に必要なツールを主に作っています。</p><p>設計からテスト、デプロイ、そして実際に使いながらの改善まで、一貫して手がけるのが好きです。現在はAWSを使ったハイブリッドクラウドを学んでいます。</p>",
+      "about.how": "大切にしていること",
+      "about.principles": "<li><strong>コストゼロ。</strong>ほぼすべてCloudflareの無料枠かGitHub Pagesで動いています。</li><li><strong>ローカルファースト・オフライン対応。</strong>データはできる限り端末内に保存します。</li><li><strong>デプロイ前にテスト。</strong>テストと型チェックが通らなければ公開しません。</li><li><strong>最初から多言語対応。</strong>スペイン語・英語・日本語。文言はコードに直書きしません。</li>",
+      "about.stack": "使っている技術",
+      "about.langs": "言語",
+      "about.langsList": "<li><span>スペイン語</span><em>ネイティブ</em></li><li><span>日本語</span><em>仕事で毎日使用</em></li><li><span>英語</span><em>上級</em></li><li><span>韓国語</span><em>学習中</em></li>",
+      "footer.note": "フレームワークなしの手作り · GitHub Pagesで公開"
+    }
+  };
+
+  const ABOUT_STACK = [
+    "TypeScript", "React", "Next.js", "Vite", "Tailwind",
+    "Cloudflare Workers / D1 / R2", "PWA · Service Workers", "IndexedDB",
+    "Vitest · Playwright", "Python", "Chrome extensions", "AWS", "Git · GitHub Actions"
+  ];
+
+  const CATS = ["all", "lang", "anki", "life", "tools"];
+
+  let lang = pickLang();
+  let cat = "all";
+
+  function pickLang() {
+    const saved = localStorage.getItem("lang");
+    if (LANGS.includes(saved)) return saved;
+    const nav = (navigator.languages || [navigator.language || "en"]).map(l => l.slice(0, 2));
+    return nav.find(l => LANGS.includes(l)) || "en";
+  }
+
+  const t = key => UI[lang][key] ?? UI.es[key] ?? key;
+  const txt = p => p[lang] || p.es;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const el = id => document.getElementById(id);
+
+  // ── Render ───────────────────────────────────────────────────────────
+  function links(p) {
+    const out = [];
+    if (p.demo) out.push(`<a class="link" href="${esc(p.demo)}" target="_blank" rel="noopener">${t("btn.demo")} ↗</a>`);
+    if (p.private) {
+      out.push(`<span class="badge-private" title="${esc(t("badge.privateTitle"))}">${lockIcon()}${t("badge.private")}</span>`);
+    } else {
+      out.push(`<a class="link" href="${GH + p.repo}" target="_blank" rel="noopener">${ghIcon()}${t("btn.code")}</a>`);
+    }
+    return out.join("");
+  }
+
+  function stack(p, max) {
+    const items = max ? p.stack.slice(0, max) : p.stack;
+    return `<ul class="tags">${items.map(s => `<li>${esc(s)}</li>`).join("")}</ul>`;
+  }
+
+  function visual(p, big) {
+    const glyphClass = /[\uAC00-\uD7AF]/.test(p.glyph || "") ? "glyph ko" : "glyph";
+    if (p.img && big) {
+      return `<div class="visual visual-img"><img src="${p.img}" alt="" loading="lazy"><span class="${glyphClass} glyph-badge" aria-hidden="true">${esc(p.glyph)}</span></div>`;
+    }
+    return `<div class="visual visual-glyph cat-${p.cat}"><span class="${glyphClass}" aria-hidden="true">${esc(p.glyph)}</span></div>`;
+  }
+
+  function featuredCard(p) {
+    const d = txt(p);
+    return `<article class="feat">
+      ${visual(p, true)}
+      <div class="feat-body">
+        <p class="feat-cat">${t("cat." + p.cat)}</p>
+        <h3>${esc(d.name || p.repo)}</h3>
+        <p class="tagline">${esc(d.tagline)}</p>
+        <p class="desc">${esc(d.body)}</p>
+        ${stack(p)}
+        <div class="links">${links(p)}</div>
+      </div>
+    </article>`;
+  }
+
+  function card(p) {
+    const d = txt(p);
+    return `<article class="card" data-cat="${p.cat}">
+      <div class="card-top">
+        ${visual(p, false)}
+        <div>
+          <h3>${esc(d.name || p.repo)}</h3>
+          <p class="tagline">${esc(d.tagline)}</p>
+        </div>
+      </div>
+      <p class="desc">${esc(d.body)}</p>
+      ${stack(p, 4)}
+      <div class="links">${links(p)}</div>
+    </article>`;
+  }
+
+  function render() {
+    document.documentElement.lang = lang;
+    document.title = (lang === "ja" ? "アドリアン" : "Adrián") + " · " + t("nav.projects");
+
+    document.querySelectorAll("[data-i18n]").forEach(n => { n.textContent = t(n.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-html]").forEach(n => { n.innerHTML = t(n.dataset.i18nHtml); });
+    document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+
+    const main = PROJECTS.filter(p => p.cat !== "archive");
+    const featured = PROJECTS.filter(p => p.featured);
+    const rest = main.filter(p => !p.featured);
+
+    el("stats").innerHTML = [
+      [PROJECTS.length, t("stats.projects")],
+      [4, t("stats.langs")],
+      ["0 €", t("stats.free")]
+    ].map(([n, l]) => `<li><strong>${n}</strong><span>${l}</span></li>`).join("");
+
+    el("featured-grid").innerHTML = featured.map(featuredCard).join("");
+
+    el("filters").innerHTML = CATS.map(c => {
+      const n = c === "all" ? rest.length : rest.filter(p => p.cat === c).length;
+      return `<button type="button" role="tab" data-cat="${c}" aria-selected="${c === cat}">${t("cat." + c)} <span>${n}</span></button>`;
+    }).join("");
+
+    el("card-grid").innerHTML = rest.filter(p => cat === "all" || p.cat === cat).map(card).join("");
+
+    el("archive-list").innerHTML = PROJECTS.filter(p => p.cat === "archive").map(p => {
+      const d = txt(p);
+      return `<li><a href="${GH + p.repo}" target="_blank" rel="noopener"><strong>${esc(d.name)}</strong></a><span>${esc(d.tagline)}</span><em>${p.stack.map(esc).join(" · ")}</em></li>`;
+    }).join("");
+
+    el("about-stack").innerHTML = ABOUT_STACK.map(s => `<li>${esc(s)}</li>`).join("");
+  }
+
+  // ── Eventos ──────────────────────────────────────────────────────────
+  document.addEventListener("click", e => {
+    const lb = e.target.closest("[data-lang]");
+    if (lb) { lang = lb.dataset.lang; localStorage.setItem("lang", lang); render(); return; }
+    const fb = e.target.closest("#filters [data-cat]");
+    if (fb) { cat = fb.dataset.cat; render(); }
+  });
+
+  function ghIcon() {
+    return '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+  }
+  function lockIcon() {
+    return '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 118 0v2h.5A1.5 1.5 0 0114 8.5v5a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 012 13.5v-5A1.5 1.5 0 013.5 7H4zm1.5 0h5V5a2.5 2.5 0 00-5 0v2z"/></svg>';
+  }
+
+  el("year").textContent = new Date().getFullYear();
+  render();
+})();

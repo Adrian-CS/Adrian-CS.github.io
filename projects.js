@@ -157,6 +157,12 @@ window.PROJECTS = [
     private: true,
     cat: "lang",
     glyph: "漢",
+    appLangs: ["ja"],
+    media: {
+      phone: true,
+      video: "media/kanken/kanken-{lang}.mp4",
+      shots: ["media/kanken/correct.jpg", "media/kanken/wrong.jpg", "media/kanken/home.jpg", "media/kanken/sources.jpg"],
+    },
     stack: ["Next.js", "TypeScript", "PWA offline", "FSRS", "pdf.js"],
     es: {
       name: "Kanken Renshū",
@@ -326,6 +332,12 @@ window.PROJECTS = [
     private: true,
     cat: "tools",
     glyph: "報",
+    appLangs: ["es"],
+    media: {
+      phone: true,
+      video: "media/events/events-{lang}.mp4",
+      shots: ["media/events/events.jpg", "media/events/tab-keywords.jpg", "media/events/tab-sources.jpg"],
+    },
     stack: ["Cloudflare Workers", "Cron Triggers", "D1", "Workers AI", "Web Push", "iCal"],
     es: {
       name: "Event Alerts",
@@ -348,6 +360,11 @@ window.PROJECTS = [
     private: true,
     cat: "tools",
     glyph: "✈",
+    appLangs: ["es", "ja"],
+    media: {
+      video: "media/flight/flight-{lang}.mp4",
+      shots: ["media/flight/watch-{lang}.jpg", "media/flight/matrix-{lang}.jpg", "media/flight/home-{lang}.jpg", "media/flight/edit-{lang}.jpg"],
+    },
     stack: ["Cloudflare Workers", "D1", "Next.js (OpenNext)", "SerpApi", "Web Push"],
     es: {
       name: "Flight Watch",

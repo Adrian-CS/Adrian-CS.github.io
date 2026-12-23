@@ -7,7 +7,10 @@
  *   cat       lang | anki | life | tools | archive
  *   glyph     carácter grande que hace de portada cuando no hay captura
  *   img       captura en img/ (opcional)
- *   demo      URL pública de la app (opcional; vacío = sin botón de demo)
+ *   demo      URL de la demo en vivo (opcional). {lang} se cambia por el idioma elegido.
+ *   media     capturas y vídeo para «Ver en acción» (opcional). {lang} igual que en demo:
+ *               { video: "media/x/x-{lang}.mp4", shots: ["media/x/a-{lang}.jpg", …], phone: true }
+ *             La primera captura hace de portada en «Destacados».
  *   stack     tecnologías principales
  *   es/en/ja  name (opcional, si cambia por idioma), tagline (una línea), body (2-3 frases)
  */
@@ -19,6 +22,10 @@ window.PROJECTS = [
     featured: true,
     cat: "lang",
     glyph: "한",
+    media: {
+      video: "media/hangul/hangul-{lang}.mp4",
+      shots: ["media/hangul/home-{lang}.jpg", "media/hangul/typing-{lang}.jpg", "media/hangul/review-{lang}.jpg", "media/hangul/grammar-{lang}.jpg"]
+    },
     stack: ["Next.js", "TypeScript", "Cloudflare Workers", "D1 + Drizzle", "Chrome MV3", "pnpm monorepo"],
     es: {
       name: "Hangul Trainer",
@@ -41,7 +48,11 @@ window.PROJECTS = [
     featured: true,
     cat: "lang",
     glyph: "辞",
-    img: "img/kotodex.jpg",
+    media: {
+      phone: true,
+      video: "media/kotodex/kotodex-{lang}.mp4",
+      shots: ["media/kotodex/deinflect-{lang}.jpg", "media/kotodex/search-{lang}.jpg", "media/kotodex/dicts-{lang}.jpg"]
+    },
     stack: ["React", "TypeScript", "Vite", "PWA", "IndexedDB (Dexie)", "Playwright"],
     es: {
       name: "Kotodex",
@@ -64,7 +75,10 @@ window.PROJECTS = [
     featured: true,
     cat: "life",
     glyph: "帳",
-    img: "img/kakeibo.jpg",
+    demo: "demos/kakeibo/?lang={lang}",
+    media: {
+      shots: ["media/kakeibo/stats-{lang}.jpg", "media/kakeibo/month-{lang}.jpg", "media/kakeibo/savings-{lang}.jpg"]
+    },
     stack: ["React", "TypeScript", "Vite", "Tailwind", "Vitest", "Supabase (sync)"],
     es: {
       name: "Kakeibo",
@@ -87,21 +101,26 @@ window.PROJECTS = [
     featured: true,
     cat: "life",
     glyph: "買",
-    stack: ["Next.js 16", "TypeScript", "Tailwind 4", "Cloudflare Workers", "D1", "R2", "Claude API"],
+    media: {
+      phone: true,
+      video: "media/kaimono/kaimono-{lang}.mp4",
+      shots: ["media/kaimono/list-{lang}.jpg", "media/kaimono/category-{lang}.jpg", "media/kaimono/shop-{lang}.jpg"]
+    },
+    stack: ["Next.js 16", "TypeScript", "Tailwind 4", "Cloudflare Workers", "D1", "R2", "Workers AI"],
     es: {
       name: "Kaimono Risuto",
       tagline: "Lista de la compra compartida, con fotos y por supermercado.",
-      body: "Pensada para el móvil y en tres idiomas. Cada artículo puede llevar foto, tienda y precio, y la lista se agrupa por tienda o por categoría. Tiene «modo tienda», sugerencias de lo de siempre y deshacer. Claude lee la foto del ticket y rellena los precios. Funciona entera dentro del plan gratuito de Cloudflare."
+      body: "Pensada para el móvil y en tres idiomas. Cada artículo puede llevar foto, tienda y precio, y la lista se agrupa por tienda o por categoría. Tiene «modo tienda», sugerencias de lo de siempre y deshacer. Los precios de los tickets se leen con IA y se revisan antes de guardar. Funciona entera dentro del plan gratuito de Cloudflare."
     },
     en: {
       name: "Kaimono Risuto",
       tagline: "Shared shopping list with photos, grouped by store.",
-      body: "Mobile-first and trilingual. Each item can have a photo, a store and a price, and the list groups by store or category. It has an in-store mode, suggestions for regular buys and undo. Claude reads receipt photos and fills in prices. It runs entirely on Cloudflare's free tier."
+      body: "Mobile-first and trilingual. Each item can have a photo, a store and a price, and the list groups by store or category. It has an in-store mode, suggestions for regular buys and undo. Prices are read from receipts with AI and reviewed before saving. It runs entirely on Cloudflare's free tier."
     },
     ja: {
       name: "買い物リスト",
       tagline: "写真付き・スーパー別の共有買い物リスト。",
-      body: "スマホ向けで3か国語対応。商品ごとに写真・店・価格を登録でき、店別やカテゴリー別にまとめて表示。店内モード、いつもの品の候補、元に戻す機能付き。レシートの写真はClaudeが読み取って価格を入力します。Cloudflareの無料枠だけで動いています。"
+      body: "スマホ向けで3か国語対応。商品ごとに写真・店・価格を登録でき、店別やカテゴリー別にまとめて表示。店内モード、いつもの品の候補、元に戻す機能付き。レシートの価格はAIで読み取り、保存前に確認できます。Cloudflareの無料枠だけで動いています。"
     }
   },
 

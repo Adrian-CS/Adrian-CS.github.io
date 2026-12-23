@@ -29,6 +29,11 @@
       "note.demo": "Algunas apps corren en el plan gratuito de Cloudflare y usan APIs con cuota, así que no están abiertas al público. Si quieres verlas en directo, escríbeme y te preparo una demo.",
       "btn.code": "Código",
       "btn.demo": "Probar",
+      "btn.watch": "Ver en acción",
+      "gallery.close": "Cerrar",
+      "gallery.prev": "Anterior",
+      "gallery.next": "Siguiente",
+      "gallery.note": "Grabado con datos de ejemplo.",
       "badge.private": "Repo privado",
       "badge.privateTitle": "El código es privado; puedo enseñarlo en una entrevista.",
       "about.title": "Sobre mí",
@@ -63,6 +68,11 @@
       "note.demo": "Some apps run on Cloudflare's free tier and use rate-limited APIs, so they aren't open to the public. If you'd like to see one live, get in touch and I'll set up a demo.",
       "btn.code": "Code",
       "btn.demo": "Try it",
+      "btn.watch": "See it in action",
+      "gallery.close": "Close",
+      "gallery.prev": "Previous",
+      "gallery.next": "Next",
+      "gallery.note": "Recorded with sample data.",
       "badge.private": "Private repo",
       "badge.privateTitle": "The code is private; happy to walk through it in an interview.",
       "about.title": "About me",
@@ -97,6 +107,11 @@
       "note.demo": "一部のアプリはCloudflareの無料枠と利用上限のあるAPIで動いているため、一般公開していません。実際に動くところをご覧になりたい場合は、ご連絡いただければデモをご用意します。",
       "btn.code": "コード",
       "btn.demo": "試す",
+      "btn.watch": "動きを見る",
+      "gallery.close": "閉じる",
+      "gallery.prev": "前へ",
+      "gallery.next": "次へ",
+      "gallery.note": "サンプルデータで録画しています。",
       "badge.private": "非公開リポジトリ",
       "badge.privateTitle": "コードは非公開です。面接でご説明できます。",
       "about.title": "自己紹介",
@@ -132,11 +147,13 @@
   const txt = p => p[lang] || p.es;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const el = id => document.getElementById(id);
+  const loc = path => path.replace(/\{lang\}/g, lang);
 
   // ── Render ───────────────────────────────────────────────────────────
   function links(p) {
     const out = [];
-    if (p.demo) out.push(`<a class="link" href="${esc(p.demo)}" target="_blank" rel="noopener">${t("btn.demo")} ↗</a>`);
+    if (p.media) out.push(`<button type="button" class="link link-btn" data-gallery="${esc(p.repo)}">${playIcon()}${t("btn.watch")}</button>`);
+    if (p.demo) out.push(`<a class="link" href="${esc(loc(p.demo))}" target="_blank" rel="noopener">${t("btn.demo")} ↗</a>`);
     if (p.private) {
       out.push(`<span class="badge-private" title="${esc(t("badge.privateTitle"))}">${lockIcon()}${t("badge.private")}</span>`);
     } else {
@@ -152,8 +169,11 @@
 
   function visual(p, big) {
     const glyphClass = /[\uAC00-\uD7AF]/.test(p.glyph || "") ? "glyph ko" : "glyph";
-    if (p.img && big) {
-      return `<div class="visual visual-img"><img src="${p.img}" alt="" loading="lazy"><span class="${glyphClass} glyph-badge" aria-hidden="true">${esc(p.glyph)}</span></div>`;
+    const cover = p.media ? loc(p.media.shots[0]) : p.img;
+    if (cover && big) {
+      const open = p.media ? ` data-gallery="${esc(p.repo)}" role="button" tabindex="0" aria-label="${esc(t("btn.watch"))}"` : "";
+      const play = p.media && p.media.video ? `<span class="play-badge" aria-hidden="true">${playIcon(22)}</span>` : "";
+      return `<div class="visual visual-img${p.media && p.media.phone ? " is-phone" : ""}"${open}><img src="${cover}" alt="" loading="lazy">${play}<span class="${glyphClass} glyph-badge" aria-hidden="true">${esc(p.glyph)}</span></div>`;
     }
     return `<div class="visual visual-glyph cat-${p.cat}"><span class="${glyphClass}" aria-hidden="true">${esc(p.glyph)}</span></div>`;
   }
@@ -227,13 +247,66 @@
   // ── Eventos ──────────────────────────────────────────────────────────
   document.addEventListener("click", e => {
     const lb = e.target.closest("[data-lang]");
-    if (lb) { lang = lb.dataset.lang; localStorage.setItem("lang", lang); render(); return; }
+    if (lb) { lang = lb.dataset.lang; localStorage.setItem("lang", lang); closeGallery(); render(); return; }
     const fb = e.target.closest("#filters [data-cat]");
-    if (fb) { cat = fb.dataset.cat; render(); }
+    if (fb) { cat = fb.dataset.cat; render(); return; }
+    const gb = e.target.closest("[data-gallery]");
+    if (gb) { openGallery(gb.dataset.gallery); return; }
+    const sb = e.target.closest("[data-slide]");
+    if (sb) { showSlide(Number(sb.dataset.slide)); return; }
+    if (e.target.closest("[data-gclose]") || e.target === el("gallery")) closeGallery();
+    if (e.target.closest("[data-gprev]")) showSlide(slide - 1);
+    if (e.target.closest("[data-gnext]")) showSlide(slide + 1);
   });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.matches && e.target.matches(".visual[data-gallery]")) openGallery(e.target.dataset.gallery);
+    if (!el("gallery").open) return;
+    if (e.key === "ArrowLeft") showSlide(slide - 1);
+    if (e.key === "ArrowRight") showSlide(slide + 1);
+  });
+
+  // ── Galería ("Ver en acción") ──────────────────────────────────────────
+  let slides = [], slide = 0;
+  function openGallery(repo) {
+    const p = PROJECTS.find(x => x.repo === repo);
+    if (!p || !p.media) return;
+    const m = p.media;
+    slides = (m.video ? [{ video: loc(m.video), poster: loc(m.shots[0]) }] : []).concat(m.shots.map(s => ({ img: loc(s) })));
+    const g = el("gallery");
+    g.classList.toggle("is-phone", !!m.phone);
+    g.querySelector(".g-title").textContent = txt(p).name || p.repo;
+    g.querySelector(".g-thumbs").innerHTML = slides.map((s, i) =>
+      `<button type="button" data-slide="${i}" aria-label="${i + 1}">${s.video ? `<img src="${s.poster}" alt=""><span class="thumb-play">${playIcon(16)}</span>` : `<img src="${s.img}" alt="">`}</button>`).join("");
+    g.querySelector("[data-gclose]").setAttribute("aria-label", t("gallery.close"));
+    g.querySelector("[data-gprev]").setAttribute("aria-label", t("gallery.prev"));
+    g.querySelector("[data-gnext]").setAttribute("aria-label", t("gallery.next"));
+    g.querySelector(".g-note").textContent = t("gallery.note");
+    if (!g.open) g.showModal();
+    showSlide(0);
+  }
+  function showSlide(i) {
+    if (!slides.length) return;
+    slide = (i + slides.length) % slides.length;
+    const s = slides[slide];
+    const stage = el("gallery").querySelector(".g-stage");
+    stage.innerHTML = s.video
+      ? `<video src="${s.video}" poster="${s.poster}" autoplay muted loop playsinline controls></video>`
+      : `<img src="${s.img}" alt="">`;
+    el("gallery").querySelectorAll("[data-slide]").forEach(b => b.setAttribute("aria-current", String(Number(b.dataset.slide) === slide)));
+  }
+  function closeGallery() {
+    const g = el("gallery");
+    g.querySelector(".g-stage").innerHTML = "";
+    if (g.open) g.close();
+  }
+  el("gallery").addEventListener("close", () => { el("gallery").querySelector(".g-stage").innerHTML = ""; });
 
   function ghIcon() {
     return '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+  }
+  function playIcon(size) {
+    size = size || 14;
+    return `<svg viewBox="0 0 16 16" width="${size}" height="${size}" aria-hidden="true"><path fill="currentColor" d="M4 2.8v10.4c0 .6.7 1 1.2.6l8-5.2c.5-.3.5-1 0-1.3l-8-5.2C4.7 1.8 4 2.2 4 2.8z"/></svg>`;
   }
   function lockIcon() {
     return '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 118 0v2h.5A1.5 1.5 0 0114 8.5v5a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 012 13.5v-5A1.5 1.5 0 013.5 7H4zm1.5 0h5V5a2.5 2.5 0 00-5 0v2z"/></svg>';

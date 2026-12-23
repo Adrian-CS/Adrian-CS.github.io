@@ -250,3 +250,55 @@ html[lang="ja"] .about-body h3 { text-transform: none; letter-spacing: .1em; }
   border: 1px dashed var(--line); background: var(--surface);
   color: var(--muted); font-size: 14.5px;
 }
+
+/* ── Ver en acción ─────────────────────────────── */
+.link-btn { background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
+.visual[data-gallery] { cursor: zoom-in; }
+.visual.is-phone img { object-position: top center; }
+.play-badge {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(20, 18, 16, .72); color: #fff; padding-left: 4px;
+  transition: transform .15s, background .15s;
+}
+.visual[data-gallery]:hover .play-badge { transform: translate(-50%, -50%) scale(1.08); background: var(--accent); }
+
+.gallery {
+  width: min(1000px, 100vw - 24px); max-height: calc(100vh - 24px); padding: 0;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .35); overflow: hidden;
+}
+.gallery.is-phone { width: min(560px, 100vw - 24px); }
+.gallery::backdrop { background: rgba(15, 13, 11, .62); backdrop-filter: blur(3px); }
+.g-head { display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 20px; border-bottom: 1px solid var(--line); }
+.g-note { color: var(--muted); font-size: 13px; margin-right: auto; }
+.g-close {
+  margin-left: auto;
+  border: 0; background: var(--tag-bg); color: var(--ink); width: 34px; height: 34px;
+  border-radius: 50%; cursor: pointer; font-size: 15px;
+}
+.g-body { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; background: var(--bg); }
+.g-stage { display: grid; place-items: center; height: min(68vh, 720px); padding: 14px 0; min-width: 0; overflow: hidden; }
+.g-stage img, .g-stage video {
+  max-width: 100%; max-height: calc(min(68vh, 720px) - 28px); border-radius: 10px; display: block;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .14); background: #000;
+}
+.g-stage img { background: none; }
+.g-nav {
+  border: 0; background: none; color: var(--muted); font-size: 34px; line-height: 1;
+  height: 100%; cursor: pointer;
+}
+.g-nav:hover { color: var(--ink); }
+.g-thumbs { display: flex; gap: 8px; padding: 12px 16px; overflow-x: auto; border-top: 1px solid var(--line); }
+.g-thumbs button {
+  position: relative; flex: none; width: 92px; height: 60px; padding: 0; border-radius: 8px; overflow: hidden;
+  border: 2px solid transparent; background: var(--tag-bg); cursor: pointer; opacity: .7;
+}
+.gallery.is-phone .g-thumbs button { width: 52px; height: 80px; }
+.g-thumbs button[aria-current="true"] { border-color: var(--accent); opacity: 1; }
+.g-thumbs img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.thumb-play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; background: rgba(0, 0, 0, .35); }
+@media (max-width: 560px) {
+  .g-body { grid-template-columns: 28px 1fr 28px; }
+  .g-note { display: none; }
+}

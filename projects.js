@@ -210,6 +210,11 @@ window.PROJECTS = [
     repo: "CanvasDrawingAnki",
     cat: "anki",
     glyph: "筆",
+    demo: "demos/canvas/?lang={lang}",
+    media: {
+      video: "media/canvas/canvas-{lang}.mp4",
+      shots: ["media/canvas/done-{lang}.jpg", "media/canvas/order-{lang}.jpg"],
+    },
     stack: ["Python", "JavaScript", "HTML5 Canvas", "Anki add-on"],
     es: {
       name: "Kanji Drawing Canvas",

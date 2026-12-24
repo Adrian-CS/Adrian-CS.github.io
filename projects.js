@@ -430,7 +430,9 @@ window.PROJECTS = [
     glyph: "✈",
     media: {
       video: "media/flight/flight-{lang}.mp4",
-      shots: ["media/flight/watch-{lang}.jpg", "media/flight/matrix-{lang}.jpg", "media/flight/home-{lang}.jpg", "media/flight/edit-{lang}.jpg"],
+      shots: ["media/flight/home-{lang}.jpg", "media/flight/watch-{lang}.jpg", "media/flight/matrix-{lang}.jpg",
+              "media/flight/chart-{lang}.jpg", "media/flight/details-{lang}.jpg", "media/flight/edit-{lang}.jpg",
+              "media/flight/new-{lang}.jpg", "media/flight/run-{lang}.jpg"],
     },
     stack: ["Cloudflare Workers", "D1", "Next.js (OpenNext)", "SerpApi", "Web Push"],
     es: {

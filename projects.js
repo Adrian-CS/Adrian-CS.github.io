@@ -146,7 +146,10 @@ window.PROJECTS = [
     glyph: "牌",
     demo: "demos/nanikiru/",
     appLangs: ["es"],
-    media: { shots: ["media/nanikiru/hand.jpg", "media/nanikiru/result.jpg", "media/nanikiru/match.jpg", "media/nanikiru/lessons.jpg"] },
+    media: {
+      video: "media/nanikiru/nanikiru-{lang}.mp4",
+      shots: ["media/nanikiru/problem-{lang}.jpg", "media/nanikiru/result-{lang}.jpg", "media/nanikiru/why-{lang}.jpg", "media/nanikiru/lessons-{lang}.jpg", "media/nanikiru/timed-{lang}.jpg", "media/nanikiru/guided-{lang}.jpg", "media/nanikiru/match-{lang}.jpg", "media/nanikiru/analyze-{lang}.jpg"],
+    },
     stack: ["Next.js", "TypeScript", "Vitest", "Cloudflare Pages + D1"],
     es: {
       name: "Nanikiru Trainer",
@@ -201,7 +204,10 @@ window.PROJECTS = [
     glyph: "あ",
     demo: "demos/flick/libre/",
     appLangs: ["es"],
-    media: { phone: true, shots: ["media/flick/keyboard.jpg"] },
+    media: {
+      phone: true, video: "media/flick/flick-{lang}.mp4",
+      shots: ["media/flick/home-{lang}.jpg", "media/flick/typing-{lang}.jpg", "media/flick/words-{lang}.jpg", "media/flick/hints-{lang}.jpg", "media/flick/blank-{lang}.jpg", "media/flick/final-{lang}.jpg"],
+    },
     stack: ["Next.js", "TypeScript", "PWA offline", "IndexedDB"],
     es: {
       name: "Flick Renshū",
@@ -228,7 +234,7 @@ window.PROJECTS = [
     demo: "demos/canvas/?lang={lang}",
     media: {
       video: "media/canvas/canvas-{lang}.mp4",
-      shots: ["media/canvas/done-{lang}.jpg", "media/canvas/order-{lang}.jpg"],
+      shots: ["media/canvas/card-{lang}.jpg", "media/canvas/done-{lang}.jpg", "media/canvas/order-{lang}.jpg", "media/canvas/grid-{lang}.jpg", "media/canvas/check-{lang}.jpg"],
     },
     stack: ["Python", "JavaScript", "HTML5 Canvas", "Anki add-on"],
     es: {
@@ -459,7 +465,10 @@ window.PROJECTS = [
     glyph: "♪",
     demo: "demos/sightread/",
     appLangs: ["es"],
-    media: { shots: ["media/sightread/lesson.jpg", "media/sightread/course.jpg", "media/sightread/home.jpg"] },
+    media: {
+      video: "media/sightread/sightread-{lang}.mp4",
+      shots: ["media/sightread/home-{lang}.jpg", "media/sightread/course-{lang}.jpg", "media/sightread/lesson-{lang}.jpg", "media/sightread/result-{lang}.jpg", "media/sightread/bass-{lang}.jpg", "media/sightread/library-{lang}.jpg", "media/sightread/piece-{lang}.jpg", "media/sightread/stats-{lang}.jpg"],
+    },
     stack: ["Next.js", "TypeScript", "Web MIDI", "Web Audio", "OpenSheetMusicDisplay"],
     es: {
       name: "Sightread Trainer",

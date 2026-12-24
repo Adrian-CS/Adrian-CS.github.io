@@ -81,7 +81,11 @@ window.PROJECTS = [
     glyph: "帳",
     demo: "demos/kakeibo/?lang={lang}",
     media: {
-      shots: ["media/kakeibo/stats-{lang}.jpg", "media/kakeibo/month-{lang}.jpg", "media/kakeibo/savings-{lang}.jpg"]
+      phone: true,
+      video: "media/kakeibo/kakeibo-{lang}.mp4",
+      shots: ["media/kakeibo/month-{lang}.jpg", "media/kakeibo/categories-{lang}.jpg", "media/kakeibo/add-{lang}.jpg",
+              "media/kakeibo/stats-{lang}.jpg", "media/kakeibo/stats2-{lang}.jpg", "media/kakeibo/stats3-{lang}.jpg",
+              "media/kakeibo/savings-{lang}.jpg", "media/kakeibo/savings2-{lang}.jpg"]
     },
     stack: ["React", "TypeScript", "Vite", "Tailwind", "Vitest", "Supabase (sync)"],
     es: {

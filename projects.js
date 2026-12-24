@@ -113,7 +113,9 @@ window.PROJECTS = [
       phone: true,
       placeholders: true,
       video: "media/kaimono/kaimono-{lang}.mp4",
-      shots: ["media/kaimono/list-{lang}.jpg", "media/kaimono/category-{lang}.jpg", "media/kaimono/shop-{lang}.jpg"]
+      shots: ["media/kaimono/list-{lang}.jpg", "media/kaimono/detail-{lang}.jpg", "media/kaimono/usual-{lang}.jpg",
+              "media/kaimono/category-{lang}.jpg", "media/kaimono/review-{lang}.jpg", "media/kaimono/shop-{lang}.jpg",
+              "media/kaimono/receipt-{lang}.jpg"]
     },
     stack: ["Next.js 16", "TypeScript", "Tailwind 4", "Cloudflare Workers", "D1", "R2", "Workers AI"],
     es: {

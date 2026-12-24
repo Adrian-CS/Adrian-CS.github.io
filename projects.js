@@ -64,18 +64,18 @@ window.PROJECTS = [
     stack: ["React", "TypeScript", "Vite", "PWA", "IndexedDB (Dexie)", "Playwright"],
     es: {
       name: "Kotodex",
-      tagline: "Diccionario de japonés para el móvil que convierte palabras en tarjetas de estudio.",
-      body: "Buscas una palabra, ves su significado y con un toque la guardas como tarjeta en Anki, la app de tarjetas de memoria más usada para aprender idiomas. Reconoce las palabras aunque estén conjugadas (食べさせられた → 食べる), muestra la entonación y el orden de trazos de cada kanji, y permite buscar kanji dibujándolos o eligiendo sus partes. Los diccionarios se importan una vez y quedan guardados en el móvil, así que funciona sin conexión."
+      tagline: "Diccionario para el móvil que convierte palabras en tarjetas de estudio. Nació para japonés, pero sirve para otros idiomas.",
+      body: "Buscas una palabra, ves su significado y con un toque la guardas como tarjeta en Anki, la app de tarjetas de memoria más usada para aprender idiomas. Funciona con cualquier idioma del que tengas un diccionario en formato Yomitan (yo lo uso también para coreano), y en japonés y coreano reconoce las palabras aunque estén conjugadas (食べさせられた → 食べる). Para el japonés muestra además la entonación y el orden de trazos de cada kanji, y deja buscar kanji dibujándolos o eligiendo sus partes. Los diccionarios se importan una vez y quedan guardados en el móvil, así que funciona sin conexión."
     },
     en: {
       name: "Kotodex",
-      tagline: "Japanese dictionary for your phone that turns words into flashcards.",
-      body: "Look up a word, read its meaning and save it in one tap as a card in Anki, the most popular flashcard app for language learning. It recognises words even when conjugated (食べさせられた → 食べる), shows pitch accent and each kanji's stroke order, and lets you find kanji by drawing them or picking their parts. Dictionaries are imported once and stay on the phone, so it works offline."
+      tagline: "Phone dictionary that turns words into flashcards. Built for Japanese, but works with other languages too.",
+      body: "Look up a word, read its meaning and save it in one tap as a card in Anki, the most popular flashcard app for language learning. It works with any language you have a Yomitan-format dictionary for (I also use it for Korean), and for Japanese and Korean it recognises words even when conjugated (食べさせられた → 食べる). For Japanese it also shows pitch accent and each kanji's stroke order, and lets you find kanji by drawing them or picking their parts. Dictionaries are imported once and stay on the phone, so it works offline."
     },
     ja: {
       name: "Kotodex",
-      tagline: "調べた単語をそのまま暗記カードにできる、スマホ向けの日本語辞書。",
-      body: "単語を調べて意味を確認し、ワンタップでAnki(語学学習で定番の暗記カードアプリ)のカードにできます。活用したままの形でも検索でき(食べさせられた → 食べる)、アクセントや漢字の筆順も表示。漢字は手書きや部首からも探せます。辞書は一度取り込めば端末に保存されるので、オフラインでも使えます。"
+      tagline: "調べた単語をそのまま暗記カードにできるスマホ辞書。日本語向けに作ったが、他の言語にも使える。",
+      body: "単語を調べて意味を確認し、ワンタップでAnki(語学学習で定番の暗記カードアプリ)のカードにできます。Yomitan形式の辞書があればどの言語でも使え(私は韓国語にも使っています)、日本語と韓国語は活用したままの形でも検索できます(食べさせられた → 食べる)。日本語ではアクセントや漢字の筆順も表示し、漢字は手書きや部首からも探せます。辞書は一度取り込めば端末に保存されるので、オフラインでも使えます。"
     }
   },
   {
@@ -95,17 +95,17 @@ window.PROJECTS = [
     es: {
       name: "Kakeibo",
       tagline: "Control de gastos mensual con topes por categoría y previsión de ahorro.",
-      body: "La hice para dejar la hoja de Excel con la que llevaba mis gastos desde hacía años (kakeibo es el nombre japonés del libro de cuentas de casa). Apuntas los gastos del mes, cada categoría tiene un tope y la app calcula cuánto te queda, cuánto ahorrarás si sigues a este ritmo y cómo evolucionas mes a mes. Importa directamente aquel Excel. Los datos se guardan en el navegador, y se pueden sincronizar entre dispositivos si quieres."
+      body: "Apuntas los gastos del mes, cada categoría tiene un tope y la app calcula cuánto te queda, cuánto ahorrarás si sigues a este ritmo y cómo evolucionas mes a mes (kakeibo es el nombre japonés del libro de cuentas de casa). Para no empezar de cero, importa el historial de movimientos desde el CSV que descargas de tu banco. Los datos se guardan en el navegador, y se pueden sincronizar entre dispositivos si quieres."
     },
     en: {
       name: "Kakeibo",
       tagline: "Monthly expense tracker with category caps and a savings forecast.",
-      body: "I built it to replace the spreadsheet I had used to track my spending for years (kakeibo is the Japanese name for a household account book). You log the month's expenses, each category has a cap, and the app works out how much you have left, how much you'll save at this pace and how you're doing month by month. It imports that old spreadsheet directly. Data stays in the browser, with optional sync between devices."
+      body: "You log the month's expenses, each category has a cap, and the app works out how much you have left, how much you'll save at this pace and how you're doing month by month (kakeibo is the Japanese name for a household account book). So you don't start from scratch, it imports your transaction history from the CSV file your bank lets you download. Data stays in the browser, with optional sync between devices."
     },
     ja: {
       name: "家計簿",
       tagline: "カテゴリーごとの上限と貯金の見通しがわかる、月ごとの家計簿。",
-      body: "何年も使ってきた家計簿のExcelから乗り換えるために作りました。その月の支出を記録すると、カテゴリーごとの上限に対してあといくら使えるか、このペースでいくら貯まるか、月ごとの推移がわかります。元のExcelもそのまま取り込めます。データはブラウザ内に保存され、必要なら端末間で同期できます。"
+      body: "その月の支出を記録すると、カテゴリーごとの上限に対してあといくら使えるか、このペースでいくら貯まるか、月ごとの推移がわかります。銀行からダウンロードしたCSVで過去の取引履歴を取り込めるので、ゼロから始める必要はありません。データはブラウザ内に保存され、必要なら端末間で同期できます。"
     }
   },
   {

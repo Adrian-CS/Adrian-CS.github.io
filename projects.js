@@ -35,18 +35,18 @@ window.PROJECTS = [
     stack: ["Next.js", "TypeScript", "Cloudflare Workers", "D1 + Drizzle", "Chrome MV3", "pnpm monorepo"],
     es: {
       name: "Hangul Trainer",
-      tagline: "Practicar coreano: teclear, leer y gramática del TOPIK.",
-      body: "Tres modos: escribir en 두벌식 de memoria, leer a velocidad y gramática de TOPIK I y II con repetición espaciada (FSRS). Monorepo con un motor propio de composición de hangul en TypeScript puro y sin dependencias, la web en Cloudflare Workers y una extensión de Chrome. Solo se despliega si pasan los tests y el typecheck."
+      tagline: "App web para aprender coreano: teclear, leer y gramática.",
+      body: "Para quien está aprendiendo coreano. Enseña a escribir con el teclado coreano sin mirar, mide y mejora la velocidad de lectura y prepara el TOPIK (el examen oficial de coreano) con gramática y vocabulario que se repasan justo antes de olvidarlos. Por dentro: un motor propio en TypeScript que compone las sílabas coreanas letra a letra, la web en Cloudflare Workers y una extensión de Chrome. Solo se publica una versión nueva si pasan los tests."
     },
     en: {
       name: "Hangul Trainer",
-      tagline: "Korean practice: typing, reading and TOPIK grammar.",
-      body: "Three modes: touch-typing 두벌식 from memory, speed reading and TOPIK I & II grammar with spaced repetition (FSRS). A monorepo with a hand-written, dependency-free hangul composition engine in TypeScript, a web app on Cloudflare Workers and a Chrome extension. It only deploys if tests and type checks pass."
+      tagline: "Web app for learning Korean: typing, reading and grammar.",
+      body: "For people learning Korean. It teaches you to touch-type on the Korean keyboard, measures and improves your reading speed, and prepares you for the TOPIK (the official Korean exam) with grammar and vocabulary that come back for review just before you'd forget them. Under the hood: a hand-written TypeScript engine that builds Korean syllables letter by letter, a web app on Cloudflare Workers and a Chrome extension. A new version only goes live if the tests pass."
     },
     ja: {
       name: "Hangul Trainer",
-      tagline: "韓国語練習:タイピング・速読・TOPIK文法。",
-      body: "두벌식の暗記タイピング、速読、TOPIK I・IIの文法(FSRSによる間隔反復)の3モード。依存ゼロの純TypeScriptで書いたハングル合成エンジン、Cloudflare Workers上のWebアプリ、Chrome拡張をまとめたモノレポ。テストと型チェックが通った時だけ自動デプロイされます。"
+      tagline: "韓国語を学ぶためのWebアプリ:タイピング・読解・文法。",
+      body: "韓国語の学習者向け。韓国語キーボードのブラインドタッチを覚え、読むスピードを測って伸ばし、TOPIK(韓国語の公式検定)に向けて文法と語彙を学べます。復習は忘れかけた頃に自動で出題されます。中身は、ハングルを一字ずつ組み立てる自作のTypeScriptエンジン、Cloudflare Workers上のWebアプリ、Chrome拡張。テストに通った場合だけ新しい版が公開されます。"
     }
   },
   {
@@ -64,18 +64,18 @@ window.PROJECTS = [
     stack: ["React", "TypeScript", "Vite", "PWA", "IndexedDB (Dexie)", "Playwright"],
     es: {
       name: "Kotodex",
-      tagline: "Diccionario japonés local-first que crea tarjetas de Anki.",
-      body: "Importa diccionarios en formato Yomitan y los guarda en el propio dispositivo. Deshace conjugaciones (食べさせられた → 食べる), dibuja el acento tonal en SVG y manda la palabra a Anki con un toque, desde AnkiMobile o desde un servidor propio que añade el audio."
+      tagline: "Diccionario de japonés para el móvil que convierte palabras en tarjetas de estudio.",
+      body: "Buscas una palabra, ves su significado y con un toque la guardas como tarjeta en Anki, la app de tarjetas de memoria más usada para aprender idiomas. Reconoce las palabras aunque estén conjugadas (食べさせられた → 食べる), muestra la entonación y el orden de trazos de cada kanji, y permite buscar kanji dibujándolos o eligiendo sus partes. Los diccionarios se importan una vez y quedan guardados en el móvil, así que funciona sin conexión."
     },
     en: {
       name: "Kotodex",
-      tagline: "Local-first Japanese dictionary that makes Anki cards.",
-      body: "Imports Yomitan-format dictionaries and stores them on the device. It deinflects verbs (食べさせられた → 食べる), draws pitch accent as SVG and sends a word to Anki in one tap, via AnkiMobile or a small server that attaches audio."
+      tagline: "Japanese dictionary for your phone that turns words into flashcards.",
+      body: "Look up a word, read its meaning and save it in one tap as a card in Anki, the most popular flashcard app for language learning. It recognises words even when conjugated (食べさせられた → 食べる), shows pitch accent and each kanji's stroke order, and lets you find kanji by drawing them or picking their parts. Dictionaries are imported once and stay on the phone, so it works offline."
     },
     ja: {
       name: "Kotodex",
-      tagline: "Ankiカードを作れる、ローカルファーストの国語辞書。",
-      body: "Yomitan形式の辞書を端末内に取り込んで検索。活用形を元に戻し(食べさせられた → 食べる)、アクセントをSVGで描画し、ワンタップでAnkiへ送れます。AnkiMobile経由か、音声を付ける自前サーバー経由を選べます。"
+      tagline: "調べた単語をそのまま暗記カードにできる、スマホ向けの日本語辞書。",
+      body: "単語を調べて意味を確認し、ワンタップでAnki(語学学習で定番の暗記カードアプリ)のカードにできます。活用したままの形でも検索でき(食べさせられた → 食べる)、アクセントや漢字の筆順も表示。漢字は手書きや部首からも探せます。辞書は一度取り込めば端末に保存されるので、オフラインでも使えます。"
     }
   },
   {
@@ -94,18 +94,18 @@ window.PROJECTS = [
     stack: ["React", "TypeScript", "Vite", "Tailwind", "Vitest", "Supabase (sync)"],
     es: {
       name: "Kakeibo",
-      tagline: "Control de gastos que sustituye a un Excel de años.",
-      body: "Una pestaña por mes, topes por categoría, ahorros con varias divisas y una previsión a 3, 6 y 12 meses. Las estadísticas muestran la evolución, el reparto y el ritmo del mes. Importa el Excel original con sus cabeceras en japonés. Los datos viven en el navegador, con sincronización opcional entre dispositivos."
+      tagline: "Control de gastos mensual con topes por categoría y previsión de ahorro.",
+      body: "La hice para dejar la hoja de Excel con la que llevaba mis gastos desde hacía años (kakeibo es el nombre japonés del libro de cuentas de casa). Apuntas los gastos del mes, cada categoría tiene un tope y la app calcula cuánto te queda, cuánto ahorrarás si sigues a este ritmo y cómo evolucionas mes a mes. Importa directamente aquel Excel. Los datos se guardan en el navegador, y se pueden sincronizar entre dispositivos si quieres."
     },
     en: {
       name: "Kakeibo",
-      tagline: "Expense tracker that replaced a years-old spreadsheet.",
-      body: "One tab per month, per-category caps, savings in several currencies and a 3/6/12-month forecast. The stats show trends, the category split and how the month is pacing. It imports the original Excel file with its Japanese headers. Data lives in the browser, with optional sync between devices."
+      tagline: "Monthly expense tracker with category caps and a savings forecast.",
+      body: "I built it to replace the spreadsheet I had used to track my spending for years (kakeibo is the Japanese name for a household account book). You log the month's expenses, each category has a cap, and the app works out how much you have left, how much you'll save at this pace and how you're doing month by month. It imports that old spreadsheet directly. Data stays in the browser, with optional sync between devices."
     },
     ja: {
       name: "家計簿",
-      tagline: "長年使ったExcelに代わる家計簿アプリ。",
-      body: "月ごとのタブ、カテゴリー別の上限、複数通貨の貯金記録、3・6・12か月の貯蓄予測。統計では推移・内訳・月のペースを確認できます。日本語見出しの元のExcelをそのまま取り込めます。データはブラウザ内に保存し、端末間の同期は任意。"
+      tagline: "カテゴリーごとの上限と貯金の見通しがわかる、月ごとの家計簿。",
+      body: "何年も使ってきた家計簿のExcelから乗り換えるために作りました。その月の支出を記録すると、カテゴリーごとの上限に対してあといくら使えるか、このペースでいくら貯まるか、月ごとの推移がわかります。元のExcelもそのまま取り込めます。データはブラウザ内に保存され、必要なら端末間で同期できます。"
     }
   },
   {
@@ -124,18 +124,18 @@ window.PROJECTS = [
     stack: ["Next.js 16", "TypeScript", "Tailwind 4", "Cloudflare Workers", "D1", "R2", "Workers AI"],
     es: {
       name: "Kaimono Risuto",
-      tagline: "Lista de la compra compartida, con fotos y por supermercado.",
-      body: "Pensada para el móvil y en tres idiomas. Cada artículo puede llevar foto, tienda y precio, y la lista se agrupa por tienda o por categoría. Tiene «modo tienda», sugerencias de lo de siempre y deshacer. Los precios de los tickets se leen con IA y se revisan antes de guardar. Funciona entera dentro del plan gratuito de Cloudflare."
+      tagline: "Lista de la compra para compartir en casa, con fotos y precios.",
+      body: "Una lista que compartes con quien vive contigo y se usa desde el móvil, en español, inglés o japonés. Cada producto puede llevar una foto (para reconocer la marca en la tienda), el supermercado y el precio. Dentro del súper, el «modo tienda» enseña solo lo de esa tienda en letra grande; lo que compras a menudo se sugiere al escribir; y con una foto del ticket una IA lee los precios para que los revises antes de guardarlos. Funciona entera dentro del plan gratuito de Cloudflare."
     },
     en: {
       name: "Kaimono Risuto",
-      tagline: "Shared shopping list with photos, grouped by store.",
-      body: "Mobile-first and trilingual. Each item can have a photo, a store and a price, and the list groups by store or category. It has an in-store mode, suggestions for regular buys and undo. Prices are read from receipts with AI and reviewed before saving. It runs entirely on Cloudflare's free tier."
+      tagline: "Shopping list to share at home, with photos and prices.",
+      body: "A list you share with the people you live with and use from your phone, in Spanish, English or Japanese. Each item can have a photo (to spot the right brand in the shop), a store and a price. In the shop, “at the store” mode shows only that store's items in large print; things you buy often are suggested as you type; and from a photo of the receipt an AI reads the prices so you can check them before saving. It runs entirely on Cloudflare's free tier."
     },
     ja: {
       name: "買い物リスト",
-      tagline: "写真付き・スーパー別の共有買い物リスト。",
-      body: "スマホ向けで3か国語対応。商品ごとに写真・店・価格を登録でき、店別やカテゴリー別にまとめて表示。店内モード、いつもの品の候補、元に戻す機能付き。レシートの価格はAIで読み取り、保存前に確認できます。Cloudflareの無料枠だけで動いています。"
+      tagline: "写真と値段つきの、家族で共有する買い物リスト。",
+      body: "一緒に暮らす人と共有し、スマホで使う買い物リスト。日本語・スペイン語・英語に対応。商品ごとに写真(お店で銘柄を見分けるため)、お店、値段を登録できます。お店では「買い物中」モードでその店の分だけを大きく表示し、よく買う物は入力中に候補として出ます。レシートの写真からはAIが値段を読み取り、確認してから保存できます。すべてCloudflareの無料枠で動いています。"
     }
   },
 
@@ -150,18 +150,18 @@ window.PROJECTS = [
     stack: ["Next.js", "TypeScript", "Vitest", "Cloudflare Pages + D1"],
     es: {
       name: "Nanikiru Trainer",
-      tagline: "Entrenador de eficiencia para riichi mahjong.",
-      body: "Genera manos de 14 fichas y compara tu descarte con el óptimo (mínimo shanten y, a igualdad, máximo ukeire). El motor de shanten es propio, de unas 150 líneas, y está validado contra una librería de referencia en miles de manos aleatorias. Incluye lecciones, repaso de fallos, contrarreloj y partidas contra la máquina."
+      tagline: "Entrenador para decidir qué ficha descartar en el mahjong japonés.",
+      body: "En el mahjong japonés (riichi) cada turno hay que tirar una ficha, y elegir bien es la habilidad más básica. La app te reparte una mano, eliges qué tirar y te dice si era la mejor opción: la que te deja más cerca de ganar y con más fichas que te servirían. El cálculo lo hace un motor propio de unas 150 líneas, comprobado contra una librería de referencia en miles de manos aleatorias. Incluye lecciones, contrarreloj y partidas contra la máquina."
     },
     en: {
       name: "Nanikiru Trainer",
-      tagline: "Tile-efficiency trainer for riichi mahjong.",
-      body: "Deals 14-tile hands and checks your discard against the optimal one (lowest shanten, then highest ukeire). The shanten engine is hand-written in about 150 lines and validated against a reference library on thousands of random hands. Includes lessons, mistake review, a timed mode and full games against the computer."
+      tagline: "Trainer for choosing which tile to discard in Japanese mahjong.",
+      body: "In Japanese (riichi) mahjong you discard a tile every turn, and choosing well is the most basic skill. The app deals you a hand, you pick a discard, and it tells you whether it was the best choice: the one that leaves you closest to a winning hand with the most useful tiles still to draw. The maths runs on a hand-written engine of about 150 lines, checked against a reference library on thousands of random hands. Includes lessons, a timed mode and games against the computer."
     },
     ja: {
       name: "何切るトレーナー",
-      tagline: "リーチ麻雀の牌効率トレーナー。",
-      body: "14枚の手牌を配り、選んだ打牌を最適解(向聴数最小、同じなら受け入れ最大)と比較します。向聴数エンジンは約150行の自作で、数千のランダム手牌で参照ライブラリと照合済み。レッスン、間違いの復習、早切り、CPU対戦も搭載。"
+      tagline: "リーチ麻雀の「何切る」を練習するアプリ。",
+      body: "毎巡どの牌を切るかを練習します。手牌が配られ、切る牌を選ぶと、それが最善か(向聴数が最も少なく、同じなら受け入れ枚数が最も多いか)を判定します。判定は約150行の自作エンジンで、数千のランダムな手牌で参照ライブラリと一致することを確認済み。レッスン、早切り、CPU対戦もあります。"
     }
   },
   // ───────────── Idiomas ─────────────
@@ -179,18 +179,18 @@ window.PROJECTS = [
     stack: ["Next.js", "TypeScript", "PWA offline", "FSRS", "pdf.js"],
     es: {
       name: "Kanken Renshū",
-      tagline: "Práctica para el examen Kanji Kentei (10級〜2級).",
-      body: "PWA mobile-first que funciona sin conexión. Todos los datos salen solo de los PDF oficiales, extraídos con scripts que fallan si alguna comprobación de integridad no pasa. Nada está generado con IA, y un test lo comprueba."
+      tagline: "Práctica para el Kanji Kentei, el examen japonés de kanji (niveles 10 a 2).",
+      body: "El Kanji Kentei es un examen oficial de Japón que certifica el dominio de los kanji, con niveles del 10 (el más fácil) al 1. Esta app para el móvil sirve para practicar del 10 al 2 y funciona sin conexión. Todas las preguntas salen solo de los PDF oficiales, extraídas con scripts que se detienen si algún dato no cuadra. Nada está generado con IA, y un test lo comprueba."
     },
     en: {
       name: "Kanken Renshū",
-      tagline: "Study app for the Kanji Kentei exam (levels 10 to 2).",
-      body: "Mobile-first offline PWA. All data comes only from the official PDFs, extracted by scripts that fail if any integrity check does not pass. Nothing is AI-generated, and a test enforces it."
+      tagline: "Practice app for the Kanji Kentei, Japan's kanji exam (levels 10 to 2).",
+      body: "The Kanji Kentei is an official Japanese exam that certifies kanji knowledge, with levels from 10 (easiest) to 1. This phone app lets you practise levels 10 to 2 and works offline. Every question comes only from the official PDFs, extracted by scripts that stop if any check fails. Nothing is AI-generated, and a test enforces it."
     },
     ja: {
       name: "漢検練習",
       tagline: "日本漢字能力検定(10級〜2級)の対策アプリ。",
-      body: "オフラインで使えるモバイル向けPWA。データはすべて公式PDFのみから抽出し、整合性チェックに一つでも通らなければスクリプトが止まります。AI生成のデータは一切なく、テストでそれを保証しています。"
+      body: "オフラインで使えるスマホ向けの漢検対策アプリです。問題データはすべて公式PDFのみから抽出し、整合性チェックに一つでも通らなければスクリプトが止まります。AI生成のデータは一切なく、テストでそれを保証しています。"
     }
   },
   {
@@ -203,18 +203,18 @@ window.PROJECTS = [
     stack: ["Next.js", "TypeScript", "PWA offline", "IndexedDB"],
     es: {
       name: "Flick Renshū",
-      tagline: "Aprender a escribir japonés con フリック入力 en el móvil.",
-      body: "PWA mobile-first y offline para practicar el teclado de 12 teclas deslizando. Todo se guarda en el propio móvil, sin servidor ni cuentas."
+      tagline: "Aprender a escribir en japonés con el teclado del móvil.",
+      body: "En Japón se escribe en el móvil con un teclado de 12 teclas: cada tecla agrupa varias sílabas y se elige una deslizando el dedo hacia un lado (フリック入力, «entrada por deslizamiento»). Esta app sirve para practicarlo hasta escribir con soltura. Funciona sin conexión y todo se guarda en el propio móvil, sin servidor ni cuentas."
     },
     en: {
       name: "Flick Renshū",
-      tagline: "Learn Japanese flick input on a phone keyboard.",
-      body: "Mobile-first offline PWA for practising the 12-key swipe keyboard. Everything is stored on the phone: no server, no accounts."
+      tagline: "Learn to type Japanese on a phone keyboard.",
+      body: "In Japan people type on their phones with a 12-key keyboard: each key holds several syllables and you pick one by swiping in a direction (フリック入力, “flick input”). This app is for practising it until you type fluently. It works offline and everything is stored on the phone: no server, no accounts."
     },
     ja: {
       name: "フリック練習",
       tagline: "スマホのフリック入力を身につける練習アプリ。",
-      body: "12キーのフリック入力を練習するオフライン対応PWA。データはすべて端末内に保存され、サーバーもアカウントも不要です。"
+      body: "12キーのキーボードで、指を滑らせて文字を選ぶフリック入力を練習できます。オフラインで動き、データはすべて端末内に保存。サーバーもアカウントも不要です。"
     }
   },
 
@@ -231,18 +231,18 @@ window.PROJECTS = [
     stack: ["Python", "JavaScript", "HTML5 Canvas", "Anki add-on"],
     es: {
       name: "Kanji Drawing Canvas",
-      tagline: "Add-on de Anki para escribir kanji y hangul a mano al repasar.",
-      body: "Añade un canvas con cuadrícula 田字格 o 米字格 a cualquier tipo de nota. Comprueba la forma, el orden y la dirección de cada trazo, y tiene un modo de práctica guiada. Funciona también en AnkiDroid y AnkiMobile sin instalar nada en el móvil."
+      tagline: "Complemento de Anki para practicar la escritura a mano de kanji y hangul.",
+      body: "Anki es una app de tarjetas de memoria muy usada para estudiar idiomas. Este complemento añade a las tarjetas un recuadro con cuadrícula de caligrafía donde escribir con el dedo o el ratón, y corrige la forma, el orden y la dirección de cada trazo. Tiene un modo guiado para aprender caracteres nuevos y funciona también en el móvil (AnkiDroid y AnkiMobile) sin instalar nada más."
     },
     en: {
       name: "Kanji Drawing Canvas",
-      tagline: "Anki add-on for handwriting kanji and hangul during reviews.",
-      body: "Adds a canvas with a 田字格 or 米字格 grid to any note type. It checks each stroke's shape, order and direction, and has a guided practice mode. Works on AnkiDroid and AnkiMobile with nothing to install on the phone."
+      tagline: "Anki add-on for practising handwritten kanji and hangul.",
+      body: "Anki is a flashcard app widely used for language learning. This add-on gives your cards a box with a calligraphy grid to write in with your finger or mouse, and checks each stroke's shape, order and direction. It has a guided mode for learning new characters and also works on phones (AnkiDroid and AnkiMobile) with nothing extra to install."
     },
     ja: {
       name: "Kanji Drawing Canvas",
-      tagline: "復習中に漢字やハングルを手書きできるAnkiアドオン。",
-      body: "どのノートタイプにも田字格・米字格付きのキャンバスを追加。一画ごとに形・筆順・方向を判定し、ガイド付き練習モードもあります。AnkiDroidとAnkiMobileでも、スマホ側に何も入れずに動きます。"
+      tagline: "Ankiで漢字やハングルを手書き練習できるアドオン。",
+      body: "暗記カードアプリAnkiのカードに、田字格・米字格つきの手書き欄を追加します。一画ごとに形・筆順・書く方向を判定し、新しい字を覚えるためのガイド付き練習モードもあります。スマホ(AnkiDroid・AnkiMobile)でも追加のインストールなしで動きます。"
     }
   },
   {
@@ -252,18 +252,18 @@ window.PROJECTS = [
     stack: ["Python", "Qt6", "Jisho / Wiktionary", "Yomitan"],
     es: {
       name: "Jisho Lookup",
-      tagline: "Busca una palabra al repasar y pega la definición en la tarjeta.",
-      body: "Seleccionas una palabra, pulsas un atajo y la definición entra en el campo que elijas. Cubre nueve pares de idiomas entre japonés, español, inglés y coreano. Usa Jisho y Wiktionary, con diccionarios Yomitan locales como respaldo sin conexión. También rellena mazos enteros de una vez."
+      tagline: "Complemento de Anki que busca una palabra y pega su definición en la tarjeta.",
+      body: "Mientras repasas tarjetas en Anki, seleccionas una palabra, pulsas un atajo y su definición se añade al campo de la tarjeta que elijas. Funciona entre japonés, español, inglés y coreano (nueve combinaciones), con los diccionarios en línea Jisho y Wiktionary y, sin conexión, con diccionarios descargados en el ordenador. También puede completar un mazo entero de una vez."
     },
     en: {
       name: "Jisho Lookup",
-      tagline: "Look up a word mid-review and paste the definition into the card.",
-      body: "Select a word, press a shortcut and the definition lands in the field you choose. It covers nine language pairs across Japanese, Spanish, English and Korean. It uses Jisho and Wiktionary, with local Yomitan dictionaries as an offline fallback. It can also fill whole decks at once."
+      tagline: "Anki add-on that looks up a word and pastes its definition into the card.",
+      body: "While reviewing in Anki, select a word, press a shortcut and its definition goes into the card field you choose. It works between Japanese, Spanish, English and Korean (nine combinations), using the online dictionaries Jisho and Wiktionary and, offline, dictionaries downloaded to your computer. It can also fill a whole deck at once."
     },
     ja: {
       name: "Jisho Lookup",
-      tagline: "復習中に単語を調べ、定義をカードに貼り付ける。",
-      body: "単語を選んでショートカットを押すと、指定したフィールドに定義が入ります。日・西・英・韓の9つの言語ペアに対応。JishoとWiktionaryを使い、オフライン時はローカルのYomitan辞書で補います。デッキ全体の一括入力も可能。"
+      tagline: "復習中に単語を調べて、意味をカードに貼り付けるAnkiアドオン。",
+      body: "Ankiで復習中に単語を選んでショートカットを押すと、指定したフィールドにその意味が入ります。日本語・スペイン語・英語・韓国語の間の9通りの組み合わせに対応。オンラインではJishoとWiktionary、オフラインではパソコンに入れた辞書を使います。デッキ全体をまとめて埋めることもできます。"
     }
   },
   {
@@ -274,18 +274,18 @@ window.PROJECTS = [
     stack: ["Python", "Wiktionary API", "Anki add-on"],
     es: {
       name: "Add Audio to Cards",
-      tagline: "Añade a tus tarjetas audio grabado por hablantes nativos.",
-      body: "Busca grabaciones reales de Wiktionary y Wikimedia Commons en 12 idiomas y las añade a cada tarjeta del mazo. Sin clave de API y gratis. Si no hay grabación, puede usar TTS como respaldo."
+      tagline: "Complemento de Anki que añade la pronunciación grabada por nativos a tus tarjetas.",
+      body: "Busca grabaciones reales de hablantes nativos en Wiktionary y Wikimedia Commons, en 12 idiomas, y las añade a cada tarjeta del mazo para que oigas cómo se pronuncia cada palabra. Es gratis y no necesita claves de ningún servicio. Si una palabra no tiene grabación, puede usar una voz sintética."
     },
     en: {
       name: "Add Audio to Cards",
-      tagline: "Adds native-speaker recordings to your Anki cards.",
-      body: "Finds real recordings on Wiktionary and Wikimedia Commons in 12 languages and attaches them to every card in a deck. No API key and free. When no recording exists, it can fall back to TTS."
+      tagline: "Anki add-on that adds native-speaker pronunciation to your cards.",
+      body: "It finds real recordings by native speakers on Wiktionary and Wikimedia Commons, in 12 languages, and attaches them to every card in a deck so you can hear how each word sounds. It's free and needs no keys for any service. When a word has no recording, it can fall back to a synthetic voice."
     },
     ja: {
       name: "Add Audio to Cards",
-      tagline: "ネイティブの録音音声をAnkiカードに追加。",
-      body: "WiktionaryとWikimedia Commonsから12言語の実際の録音を探し、デッキ内の各カードに追加します。APIキー不要・無料。録音がない場合はTTSで補えます。"
+      tagline: "ネイティブが録音した発音をカードに追加するAnkiアドオン。",
+      body: "WiktionaryとWikimedia Commonsから12言語のネイティブ話者による実際の録音を探し、デッキの各カードに追加します。単語ごとの発音を耳で確認できます。無料で、どのサービスのAPIキーも不要。録音がない単語は合成音声で補えます。"
     }
   },
 
@@ -303,18 +303,18 @@ window.PROJECTS = [
     stack: ["React", "Cloudflare Workers", "D1", "R2", "Passkeys", "PWA"],
     es: {
       name: "Nefuda",
-      tagline: "Colección y precios de figuras y juegos.",
-      body: "Sirve para saber qué tienes y qué no sin buscar en la galería: escaneas el código de barras y avisa si ya lo tienes. Agrupa por series con sus huecos, guarda el histórico de precios y avisa cuando algo baja del precio objetivo. Usa solo APIs oficiales de tiendas, sin scraping. Login con passkeys."
+      tagline: "Para coleccionistas de figuras y juegos: qué tienes, qué te falta y cuándo baja de precio.",
+      body: "Pensada para no comprar dos veces lo mismo: en la tienda escaneas el código de barras y te dice al momento si ya lo tienes. Agrupa la colección por series y enseña qué te falta de cada una, guarda cómo ha cambiado el precio y avisa cuando algo baja del precio que quieres pagar. Los precios salen solo de APIs oficiales de las tiendas (sin scraping) y se entra con passkey, sin contraseña."
     },
     en: {
       name: "Nefuda",
-      tagline: "Collection and price tracker for figures and games.",
-      body: "Tells you what you own and what you're missing without digging through your photo gallery: scan a barcode and it warns if you already have it. It groups items by series with their gaps, keeps price history and alerts you when something drops below your target. Official store APIs only, no scraping. Passkey login."
+      tagline: "For collectors of figures and games: what you have, what's missing and when prices drop.",
+      body: "Built so you never buy the same thing twice: scan a barcode in the shop and it tells you right away if you already own it. It groups your collection by series and shows what's missing from each, keeps a price history and alerts you when something drops below the price you want to pay. Prices come only from official store APIs (no scraping), and sign-in uses passkeys, with no password."
     },
     ja: {
       name: "値札",
-      tagline: "フィギュア・ゲームのコレクション&価格トラッカー。",
-      body: "持っている物と持っていない物を、写真フォルダを探さずに確認できます。バーコードを読むと所持済みなら知らせてくれます。シリーズごとに抜けを表示し、価格履歴を記録して目標価格を下回ったら通知。ショップ公式APIのみ使用(スクレイピングなし)。パスキーでログイン。"
+      tagline: "フィギュアやゲームのコレクターのための、所持品・抜け・値下がりがわかるアプリ。",
+      body: "同じ物を二度買わないためのアプリ。お店でバーコードを読み取ると、もう持っているかどうかがすぐにわかります。シリーズごとにまとめて足りない物を表示し、価格の推移を記録して、目標価格を下回ったら通知します。価格は店舗の公式APIのみから取得(スクレイピングなし)、ログインはパスワード不要のパスキーです。"
     }
   },
   {
@@ -329,18 +329,18 @@ window.PROJECTS = [
     stack: ["React", "Cloudflare Workers", "D1", "Cron", "Web Push", "Passkeys"],
     es: {
       name: "Kaji Kanri",
-      tagline: "Tareas de limpieza de casa por frecuencia, con avisos discretos.",
-      body: "«Baño cada 7 días» cuenta desde la última vez que se hizo, no desde un día fijo. Envía como mucho un resumen al día por Web Push y nada si no hay nada pendiente. Sin puntos ni rachas. En español, inglés y japonés, y dentro del plan gratuito de Cloudflare."
+      tagline: "Tareas de casa según cada cuánto toca hacerlas, con avisos que no agobian.",
+      body: "Cada tarea tiene una frecuencia («el baño, cada 7 días») que se cuenta desde la última vez que se hizo, no desde un día fijo del calendario: si un día se te pasa, no se te acumulan tareas atrasadas. Como mucho manda un aviso al día al móvil, y ninguno si no hay nada pendiente. Sin puntos ni rachas. En español, inglés y japonés, dentro del plan gratuito de Cloudflare."
     },
     en: {
       name: "Kaji Kanri",
-      tagline: "Frequency-based house chores with quiet reminders.",
-      body: "“Bathroom every 7 days” counts from the last time it was done, not from a fixed weekday. It sends at most one daily summary by Web Push, and nothing when nothing is due. No points, no streaks. Spanish, English and Japanese, on Cloudflare's free tier."
+      tagline: "House chores tracked by how often they need doing, with reminders that don't nag.",
+      body: "Each chore has a frequency (“bathroom every 7 days”) counted from the last time it was done, not from a fixed calendar day, so missing a day doesn't pile up overdue tasks. It sends at most one reminder a day to your phone, and none when nothing is due. No points, no streaks. In Spanish, English and Japanese, on Cloudflare's free tier."
     },
     ja: {
       name: "家事管理",
-      tagline: "頻度ベースの家事リスト。通知は控えめ。",
-      body: "「お風呂掃除は7日ごと」を固定の曜日ではなく、前回やった日から数えます。Web Pushの通知は1日1回のまとめまで、やることがなければ何も送りません。ポイントや連続記録はなし。スペイン語・英語・日本語対応、Cloudflare無料枠で動作。"
+      tagline: "家事を「何日ごと」で管理し、しつこくない通知で知らせるアプリ。",
+      body: "家事ごとに頻度(「お風呂掃除は7日ごと」)を設定し、決まった曜日ではなく前回やった日から数えます。一度忘れても、遅れた分がたまっていくことはありません。スマホへの通知は1日に多くても1回、やることがなければ送りません。ポイントや連続記録はなし。日本語・スペイン語・英語対応で、Cloudflareの無料枠内で動いています。"
     }
   },
 
@@ -403,18 +403,18 @@ window.PROJECTS = [
     stack: ["Cloudflare Workers", "Cron Triggers", "D1", "Workers AI", "Web Push", "iCal"],
     es: {
       name: "Event Alerts",
-      tagline: "Agregador de eventos en Tokio: conciertos, pop-ups, cafés colaboración…",
-      body: "Revisa fuentes RSS y HTML cada hora, filtra por palabras clave y zona, y clasifica con Workers AI sin salir de la cuota gratuita. Avisa por Web Push y publica un feed de calendario .ics. Se despliega con GitHub Actions solo si pasan los tests."
+      tagline: "Avisos de los eventos de Tokio que te interesan: conciertos, tiendas temporales, cafés temáticos…",
+      body: "Cada hora revisa webs y noticias de eventos, se queda con los que coinciden con tus palabras clave y tu zona, y una IA los clasifica sin salir de la cuota gratuita. Te avisa con una notificación en el móvil y genera un calendario al que puedes suscribirte. Solo se publica una versión nueva si pasan los tests (GitHub Actions)."
     },
     en: {
       name: "Event Alerts",
-      tagline: "Tokyo event aggregator: concerts, pop-ups, collab cafés…",
-      body: "Checks RSS and HTML sources every hour, filters by keyword and area, and classifies with Workers AI while staying inside the free quota. It notifies via Web Push and publishes an .ics calendar feed. GitHub Actions deploys it only when tests pass."
+      tagline: "Alerts for the Tokyo events you care about: concerts, pop-up shops, themed cafés…",
+      body: "Every hour it checks event websites and news, keeps the ones matching your keywords and area, and an AI classifies them without leaving the free quota. It notifies you on your phone and publishes a calendar you can subscribe to. A new version only goes live if the tests pass (GitHub Actions)."
     },
     ja: {
       name: "Event Alerts",
-      tagline: "東京のイベント情報アグリゲーター(ライブ・ポップアップ・コラボカフェなど)。",
-      body: "RSSとHTMLのソースを毎時チェックし、キーワードと地域で絞り込み、無料枠の範囲内でWorkers AIが分類。Web Pushで通知し、.icsカレンダーも配信します。テストが通った時だけGitHub Actionsでデプロイ。"
+      tagline: "東京のライブ、ポップアップストア、コラボカフェなど、気になるイベントを知らせるアプリ。",
+      body: "1時間ごとにイベント情報のサイトやニュースを確認し、登録したキーワードとエリアに合うものを残して、無料枠の範囲内でAIが分類します。スマホに通知し、購読できるカレンダーも配信します。テストが通った時だけGitHub Actionsで公開されます。"
     }
   },
   {
@@ -429,18 +429,18 @@ window.PROJECTS = [
     stack: ["Cloudflare Workers", "D1", "Next.js (OpenNext)", "SerpApi", "Web Push"],
     es: {
       name: "Flight Watch",
-      tagline: "Vigila precios de vuelos y avisa solo cuando merece la pena.",
-      body: "Configuras orígenes, destinos, ventanas de fechas y escalas, y avisa cuando el precio baja de un umbral, marca un mínimo histórico o cae un porcentaje. Reparte un presupuesto mensual de llamadas a la API con reservas atómicas, y busca menos a menudo las fechas que nunca se acercan al umbral. El panel muestra una matriz de precios ida × vuelta."
+      tagline: "Vigila precios de vuelos y avisa solo cuando de verdad bajan.",
+      body: "Le dices desde dónde y adónde quieres volar, en qué fechas y con cuántas escalas, y te avisa cuando el precio baja de lo que quieres pagar, marca el mínimo visto o cae un porcentaje. La API de vuelos tiene un límite de consultas al mes, así que la app las reparte sin pasarse nunca y consulta menos las fechas que nunca se acercan al precio buscado. Un panel muestra una tabla de precios por día de ida y de vuelta."
     },
     en: {
       name: "Flight Watch",
-      tagline: "Watches flight prices and alerts only when it matters.",
-      body: "You set origins, destinations, date windows and layovers, and it alerts when a price drops below a threshold, hits a new low or falls by a set percentage. It spreads a monthly API budget with atomic reservations, and checks less often the dates that never come close to the threshold. The dashboard shows an outbound × return price matrix."
+      tagline: "Watches flight prices and alerts you only when they really drop.",
+      body: "Tell it where you want to fly from and to, on which dates and with how many stops, and it alerts you when the price drops below what you want to pay, hits a new low or falls by a set percentage. The flight API has a monthly query limit, so the app spreads its queries without ever going over and checks less often the dates that never come close to your target. A dashboard shows a price table by outbound and return day."
     },
     ja: {
       name: "Flight Watch",
-      tagline: "航空券の価格を監視し、条件を満たした時だけ通知。",
-      body: "出発地・目的地・日程・乗り継ぎを設定すると、しきい値を下回った時、最安値を更新した時、一定以上値下がりした時に通知します。月間のAPI予算をアトミックに予約して配分し、しきい値に届かない日程は検索頻度を下げます。管理画面では往路×復路の価格マトリクスを表示。"
+      tagline: "航空券の価格を見張り、本当に下がった時だけ知らせるアプリ。",
+      body: "出発地・目的地・日程・乗り継ぎ回数を設定すると、価格が希望額を下回った時、過去最安値を更新した時、一定の割合下がった時に通知します。フライトAPIには月ごとの検索回数の上限があるため、決して超えないように配分し、希望額に届きそうにない日程は検索の頻度を下げます。ダッシュボードには往路×復路の価格表を表示します。"
     }
   },
   {
@@ -453,18 +453,18 @@ window.PROJECTS = [
     stack: ["Next.js", "TypeScript", "Web MIDI", "Web Audio", "OpenSheetMusicDisplay"],
     es: {
       name: "Sightread Trainer",
-      tagline: "Aprender a leer partituras tocando un teclado MIDI.",
-      body: "Abre partituras MusicXML y avanza solo cuando tocas la nota correcta, o con metrónomo y evaluación del ritmo. Tiene un curso por claves que desbloquea notas nuevas según tu precisión y tiempo de reacción, con repetición espaciada por nota."
+      tagline: "Aprender a leer partituras tocando un teclado conectado al ordenador.",
+      body: "Conectas un teclado electrónico (MIDI) al ordenador, la app muestra una partitura y solo avanza cuando tocas la nota correcta; también puede ir con metrónomo y evaluar el ritmo. Tiene un curso que empieza con pocas notas y añade otras nuevas a medida que aciertas y respondes rápido, y te pregunta más las notas que más te cuestan. Abre partituras en formato MusicXML."
     },
     en: {
       name: "Sightread Trainer",
-      tagline: "Learn to read sheet music by playing a MIDI keyboard.",
-      body: "Opens MusicXML scores and advances only when you play the right note, or with a metronome and timing feedback. A clef-by-clef course unlocks new notes based on accuracy and reaction time, with per-note spaced repetition."
+      tagline: "Learn to read sheet music by playing a keyboard connected to your computer.",
+      body: "Connect an electronic keyboard (MIDI) to your computer: the app shows a score and only moves on when you play the right note, or runs with a metronome and scores your timing. A course starts with a few notes and adds new ones as you get them right and answer quickly, and asks more often about the notes you struggle with. It opens scores in MusicXML format."
     },
     ja: {
       name: "Sightread Trainer",
-      tagline: "MIDIキーボードを弾きながら楽譜の読み方を練習。",
-      body: "MusicXMLの楽譜を開き、正しい音を弾いた時だけ進むモードと、メトロノーム付きでリズムを評価するモードがあります。音部記号ごとのコースでは、正確さと反応時間に応じて新しい音が解放され、音ごとに間隔反復を行います。"
+      tagline: "パソコンにつないだキーボードを弾きながら、楽譜の読み方を覚えるアプリ。",
+      body: "電子キーボード(MIDI)をパソコンにつなぐと、表示された楽譜の正しい音を弾いた時だけ先に進みます。メトロノームに合わせてリズムを評価するモードもあります。少ない音から始めて、正確さと反応の速さに応じて新しい音が増えていくコースがあり、苦手な音ほど多く出題されます。MusicXML形式の楽譜を開けます。"
     }
   },
   {

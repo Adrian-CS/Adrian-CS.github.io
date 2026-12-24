@@ -205,28 +205,28 @@ window.PROJECTS = [
     repo: "flick-renshu",
     cat: "lang",
     glyph: "あ",
-    demo: "demos/flick/libre/",
+    demo: "demos/flick/",
     demoNote: { es: "Es la app tal cual: no necesita servidor. Está pensada para el móvil; en el ordenador se desliza arrastrando con el ratón.", en: "This is the app as it is: it doesn't need a server. It's designed for phones; on a computer, flick by dragging with the mouse.", ja: "サーバー不要のアプリをそのまま公開しています。スマホ向けですが、パソコンではマウスのドラッグでフリックできます。" },
     appLangs: ["es"],
     media: {
       phone: true, video: "media/flick/flick-{lang}.mp4",
-      shots: ["media/flick/home-{lang}.jpg", "media/flick/typing-{lang}.jpg", "media/flick/words-{lang}.jpg", "media/flick/hints-{lang}.jpg", "media/flick/blank-{lang}.jpg", "media/flick/final-{lang}.jpg"],
+      shots: ["media/flick/home-{lang}.jpg", "media/flick/lessons-{lang}.jpg", "media/flick/lessons2-{lang}.jpg", "media/flick/session-{lang}.jpg", "media/flick/summary-{lang}.jpg", "media/flick/textpractice-{lang}.jpg", "media/flick/karaoke-{lang}.jpg", "media/flick/progress-{lang}.jpg", "media/flick/heatmap-{lang}.jpg", "media/flick/libre-{lang}.jpg"],
     },
     stack: ["Next.js", "TypeScript", "PWA offline", "IndexedDB"],
     es: {
       name: "Flick Renshū",
       tagline: "Aprender a escribir en japonés con el teclado del móvil.",
-      body: "En Japón se escribe en el móvil con un teclado de 12 teclas: cada tecla agrupa varias sílabas y se elige una deslizando el dedo hacia un lado (フリック入力, «entrada por deslizamiento»). Esta app sirve para practicarlo hasta escribir con soltura. Funciona sin conexión y todo se guarda en el propio móvil, sin servidor ni cuentas."
+      body: "En Japón se escribe en el móvil con un teclado de 12 teclas: cada tecla agrupa varias sílabas y se elige una deslizando el dedo hacia un lado (フリック入力, «entrada por deslizamiento»). Esta app lo enseña con lecciones fila a fila que repiten más lo que más fallas, palabras y frases reales, y tus propios textos o letras de canciones (también en modo karaoke con un vídeo de YouTube). Muestra tu velocidad y un mapa de los gestos que más te cuestan. Funciona sin conexión y todo se guarda en el propio móvil, sin servidor ni cuentas."
     },
     en: {
       name: "Flick Renshū",
       tagline: "Learn to type Japanese on a phone keyboard.",
-      body: "In Japan people type on their phones with a 12-key keyboard: each key holds several syllables and you pick one by swiping in a direction (フリック入力, “flick input”). This app is for practising it until you type fluently. It works offline and everything is stored on the phone: no server, no accounts."
+      body: "In Japan people type on their phones with a 12-key keyboard: each key holds several syllables and you pick one by swiping in a direction (フリック入力, “flick input”). The app teaches it with row-by-row lessons that repeat what you miss most, real words and phrases, and your own texts or song lyrics (also as karaoke with a YouTube video). It shows your speed and a map of the gestures you struggle with. It works offline and everything is stored on the phone: no server, no accounts."
     },
     ja: {
       name: "フリック練習",
       tagline: "スマホのフリック入力を身につける練習アプリ。",
-      body: "12キーのキーボードで、指を滑らせて文字を選ぶフリック入力を練習できます。オフラインで動き、データはすべて端末内に保存。サーバーもアカウントも不要です。"
+      body: "12キーのキーボードで、指を滑らせて文字を選ぶフリック入力を練習できます。行ごとのレッスン(苦手な文字ほど多く出題)、実際の単語やフレーズ、自分で貼った文章や歌詞(YouTube動画に合わせたカラオケモードも)で練習し、入力速度と苦手なジェスチャーのヒートマップを確認できます。オフラインで動き、データはすべて端末内に保存。サーバーもアカウントも不要です。"
     }
   },
 

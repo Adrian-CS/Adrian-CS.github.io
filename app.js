@@ -9,6 +9,8 @@
     es: {
       "nav.projects": "Proyectos",
       "nav.about": "Sobre mí",
+      "theme.light": "Tema claro",
+      "theme.dark": "Tema oscuro",
       "hero.eyebrow": "Portfolio de proyectos",
       "hero.title": "Herramientas para aprender idiomas<br>y simplificar el día a día.",
       "hero.lede": "Apps web, PWAs, extensiones y add-ons de Anki. Casi todas nacen de un problema mío y las uso yo mismo; muchas funcionan en español, inglés y japonés.",
@@ -56,6 +58,8 @@
     en: {
       "nav.projects": "Projects",
       "nav.about": "About",
+      "theme.light": "Light theme",
+      "theme.dark": "Dark theme",
       "hero.eyebrow": "Project portfolio",
       "hero.title": "Tools for learning languages<br>and making everyday life simpler.",
       "hero.lede": "Web apps, PWAs, browser extensions and Anki add-ons. Most of them started as a problem of my own and I use them myself; many work in Spanish, English and Japanese.",
@@ -103,6 +107,8 @@
     ja: {
       "nav.projects": "プロジェクト",
       "nav.about": "自己紹介",
+      "theme.light": "ライトモード",
+      "theme.dark": "ダークモード",
       "hero.eyebrow": "ポートフォリオ",
       "hero.title": "語学学習と毎日の暮らしを<br>もっとシンプルにするツール。",
       "hero.lede": "Webアプリ、PWA、ブラウザ拡張、Ankiアドオンを作っています。ほとんどが自分の困りごとから生まれ、自分でも使っています。多くはスペイン語・英語・日本語に対応しています。",
@@ -256,6 +262,21 @@
     </article>`;
   }
 
+  // ── Tema claro / oscuro ─────────────────────────────────────────────────
+  function themeLabel() {
+    const b = el("theme-toggle"); if (!b) return;
+    const dark = document.documentElement.dataset.theme === "dark";
+    const label = t(dark ? "theme.light" : "theme.dark");
+    b.setAttribute("aria-label", label); b.title = label;
+  }
+  document.addEventListener("click", e => {
+    if (!e.target.closest("#theme-toggle")) return;
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (_) {}
+    themeLabel();
+  });
+
   function render() {
     document.documentElement.lang = lang;
     document.title = (lang === "ja" ? "アドリアン" : "Adrián") + " · " + t("nav.projects");
@@ -263,6 +284,7 @@
     document.querySelectorAll("[data-i18n]").forEach(n => { n.textContent = t(n.dataset.i18n); });
     document.querySelectorAll("[data-i18n-html]").forEach(n => { n.innerHTML = t(n.dataset.i18nHtml); });
     document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    themeLabel();
 
     const main = PROJECTS.filter(p => p.cat !== "archive");
     const featured = PROJECTS.filter(p => p.featured);

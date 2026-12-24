@@ -57,7 +57,9 @@ window.PROJECTS = [
     media: {
       phone: true,
       video: "media/kotodex/kotodex-{lang}.mp4",
-      shots: ["media/kotodex/deinflect-{lang}.jpg", "media/kotodex/search-{lang}.jpg", "media/kotodex/dicts-{lang}.jpg"]
+      shots: ["media/kotodex/deinflect-{lang}.jpg", "media/kotodex/kanji-{lang}.jpg", "media/kotodex/search-{lang}.jpg",
+              "media/kotodex/phrase-{lang}.jpg", "media/kotodex/radicals-{lang}.jpg", "media/kotodex/draw-{lang}.jpg",
+              "media/kotodex/history-{lang}.jpg", "media/kotodex/dicts-{lang}.jpg"]
     },
     stack: ["React", "TypeScript", "Vite", "PWA", "IndexedDB (Dexie)", "Playwright"],
     es: {

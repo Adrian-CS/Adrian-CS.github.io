@@ -174,7 +174,9 @@ window.PROJECTS = [
     media: {
       phone: true,
       video: "media/kanken/kanken-{lang}.mp4",
-      shots: ["media/kanken/correct.jpg", "media/kanken/wrong.jpg", "media/kanken/home.jpg", "media/kanken/sources.jpg"],
+      shots: ["media/kanken/home-{lang}.jpg", "media/kanken/correct-{lang}.jpg", "media/kanken/wrong-{lang}.jpg",
+              "media/kanken/write-{lang}.jpg", "media/kanken/judged-{lang}.jpg", "media/kanken/kanji-{lang}.jpg",
+              "media/kanken/yoji-{lang}.jpg", "media/kanken/sources-{lang}.jpg"],
     },
     stack: ["Next.js", "TypeScript", "PWA offline", "FSRS", "pdf.js"],
     es: {

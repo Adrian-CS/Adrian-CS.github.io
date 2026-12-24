@@ -167,19 +167,30 @@
   if (!hasData || (seededLang && seededLang !== lang)) reset();
   window.__kakeiboDemoReset = function () { reset(); location.reload(); };
 
-  if (params.get("shot") === "1") return; // sin banner en las capturas
+  // Secciones de Ajustes que en la demo no tienen sentido (necesitan cuenta en la nube).
+  var HIDE = ["Sincronización", "Pareja", "Sync", "Partner", "同期", "パートナー"];
+  function hideSections() {
+    var hs = document.querySelectorAll("main section h2");
+    for (var k = 0; k < hs.length; k++) {
+      var sec = hs[k].closest("section");
+      if (sec && HIDE.indexOf(hs[k].textContent.trim()) >= 0 && sec.style.display !== "none") sec.style.display = "none";
+    }
+  }
+  new MutationObserver(hideSections).observe(document.documentElement, { childList: true, subtree: true });
+
+  if (params.get("shot") === "1") return; // sin aviso en las capturas
   document.addEventListener("DOMContentLoaded", function () {
+    // Barra fina arriba, sin position:fixed: así no tapa la barra de navegación del móvil.
     var b = document.createElement("div");
-    b.setAttribute("style", "position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9999;" +
-      "display:flex;gap:10px;align-items:center;padding:6px 8px 6px 14px;border-radius:999px;" +
-      "background:#1f1c18;color:#fff;font:13px/1.3 system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25);" +
-      "max-width:calc(100% - 24px)");
+    b.setAttribute("style", "display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;" +
+      "padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top));" +
+      "background:#1f1c18;color:#fff;font:12px/1.3 system-ui,sans-serif;text-align:center");
     b.innerHTML = "<span>" + BANNER[lang][0] + "</span>";
     var btn = document.createElement("button");
     btn.textContent = BANNER[lang][1];
-    btn.setAttribute("style", "border:0;border-radius:999px;padding:5px 12px;background:#c8402a;color:#fff;font:inherit;cursor:pointer");
+    btn.setAttribute("style", "border:0;border-radius:999px;padding:3px 10px;background:#c8402a;color:#fff;font:inherit;cursor:pointer");
     btn.onclick = window.__kakeiboDemoReset;
     b.appendChild(btn);
-    document.body.appendChild(b);
+    document.body.insertBefore(b, document.body.firstChild);
   });
 })();

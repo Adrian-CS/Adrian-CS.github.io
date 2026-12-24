@@ -26,9 +26,10 @@
       "cat.anki": "Anki",
       "cat.life": "Día a día",
       "cat.tools": "Herramientas y hobbies",
-      "note.demo": "Algunas apps corren en el plan gratuito de Cloudflare y usan APIs con cuota, así que no están abiertas al público. Si quieres verlas en directo, escríbeme y te preparo una demo. Las capturas y vídeos usan datos inventados y, por derechos de autor, las fotos de productos y portadas se han sustituido por ilustraciones genéricas.",
+      "note.demo": "Las demos de «Probar» funcionan sin servidor, porque GitHub Pages solo sirve archivos estáticos. Por eso lo que necesita backend o cuenta (sincronización, historial en la nube, integraciones) está desactivado, y cada tarjeta indica qué falta: las apps reales hacen más de lo que se ve en la demo. Algunas apps corren en el plan gratuito de Cloudflare y usan APIs con cuota, así que no están abiertas al público. Si quieres verlas en directo, escríbeme y te preparo una demo. Las capturas y vídeos usan datos inventados y, por derechos de autor, las fotos de productos y portadas se han sustituido por ilustraciones genéricas.",
       "btn.code": "Código",
       "btn.demo": "Probar",
+      "demo.tag": "Demo en vivo:",
       "btn.watch": "Ver en acción",
       "gallery.close": "Cerrar",
       "gallery.prev": "Anterior",
@@ -70,9 +71,10 @@
       "cat.anki": "Anki",
       "cat.life": "Everyday life",
       "cat.tools": "Tools & hobbies",
-      "note.demo": "Some apps run on Cloudflare's free tier and use rate-limited APIs, so they aren't open to the public. If you'd like to see one live, get in touch and I'll set up a demo. Screenshots and videos use made-up data and, for copyright reasons, product photos and covers have been replaced with generic illustrations.",
+      "note.demo": "The “Try it” demos run without a server, because GitHub Pages only serves static files. Anything that needs a backend or an account (sync, cloud history, integrations) is switched off, and each card says what is missing: the real apps do more than the demo shows. Some apps run on Cloudflare's free tier and use rate-limited APIs, so they aren't open to the public. If you'd like to see one live, get in touch and I'll set up a demo. Screenshots and videos use made-up data and, for copyright reasons, product photos and covers have been replaced with generic illustrations.",
       "btn.code": "Code",
       "btn.demo": "Try it",
+      "demo.tag": "Live demo:",
       "btn.watch": "See it in action",
       "gallery.close": "Close",
       "gallery.prev": "Previous",
@@ -114,9 +116,10 @@
       "cat.anki": "Anki",
       "cat.life": "暮らし",
       "cat.tools": "ツール・趣味",
-      "note.demo": "一部のアプリはCloudflareの無料枠と利用上限のあるAPIで動いているため、一般公開していません。実際に動くところをご覧になりたい場合は、ご連絡いただければデモをご用意します。スクリーンショットと動画は架空のデータを使用しており、著作権に配慮して商品写真や表紙は汎用のイラストに置き換えています。",
+      "note.demo": "「試す」のデモは、GitHub Pagesが静的ファイルしか配信できないため、サーバーなしで動いています。バックエンドやアカウントが必要な機能（同期・クラウドの履歴・外部連携など）は無効にしており、足りない部分は各カードに書いています。実際のアプリはデモより多くのことができます。一部のアプリはCloudflareの無料枠と利用上限のあるAPIで動いているため、一般公開していません。実際に動くところをご覧になりたい場合は、ご連絡いただければデモをご用意します。スクリーンショットと動画は架空のデータを使用しており、著作権に配慮して商品写真や表紙は汎用のイラストに置き換えています。",
       "btn.code": "コード",
       "btn.demo": "試す",
+      "demo.tag": "デモについて：",
       "btn.watch": "動きを見る",
       "gallery.close": "閉じる",
       "gallery.prev": "前へ",
@@ -185,6 +188,15 @@
     return out.join("");
   }
 
+  // Qué le falta a la demo en vivo y, si la app no tiene el idioma elegido, en cuál está.
+  function demoInfo(p) {
+    if (!p.demo) return "";
+    const parts = [];
+    if (p.demoNote) parts.push(esc(p.demoNote[lang] || p.demoNote.es));
+    if (p.appLangs && !p.appLangs.includes(lang)) parts.push(`<strong>${esc(t("gallery.appLangs").replace("{langs}", langList(p.appLangs)))}</strong>`);
+    return parts.length ? `<p class="demo-info"><span class="demo-info-tag">${t("demo.tag")}</span> ${parts.join(" ")}</p>` : "";
+  }
+
   function stack(p, max) {
     const items = max ? p.stack.slice(0, max) : p.stack;
     return `<ul class="tags">${items.map(s => `<li>${esc(s)}</li>`).join("")}</ul>`;
@@ -211,6 +223,7 @@
         <p class="tagline">${esc(d.tagline)}</p>
         <p class="desc">${esc(d.body)}</p>
         ${stack(p)}
+        ${demoInfo(p)}
         <div class="links">${links(p)}</div>
       </div>
     </article>`;
@@ -228,6 +241,7 @@
       </div>
       <p class="desc">${esc(d.body)}</p>
       ${stack(p, 4)}
+      ${demoInfo(p)}
       <div class="links">${links(p)}</div>
     </article>`;
   }

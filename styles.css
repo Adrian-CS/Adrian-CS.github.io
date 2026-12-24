@@ -251,6 +251,13 @@ html[lang="ja"] .about-body h3 { text-transform: none; letter-spacing: .1em; }
   color: var(--muted); font-size: 14.5px;
 }
 
+/* ── Nota por demo ─────────────────────────────── */
+.demo-info { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); border-left: 3px solid var(--line); padding: 2px 0 2px 10px; }
+.demo-info-tag { font-weight: 700; color: var(--ink, inherit); }
+.demo-info strong { font-weight: 600; color: var(--ink, inherit); }
+.card .demo-info { margin-top: auto; }
+.card .demo-info + .links { margin-top: 0; }
+
 /* ── Ver en acción ─────────────────────────────── */
 .link-btn { background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
 .visual[data-gallery] { cursor: zoom-in; }

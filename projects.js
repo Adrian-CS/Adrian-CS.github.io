@@ -13,6 +13,7 @@
  *               { video: "media/x/x-{lang}.mp4", shots: ["media/x/a-{lang}.jpg", …], phone: true }
  *             La primera captura hace de portada en «Destacados».
  *   media.placeholders  true si las imágenes de productos son ilustraciones genéricas (la galería lo avisa)
+ *   demoNote  {es,en,ja} qué le falta a la demo en vivo respecto a la app real y por qué (opcional).
  *   appLangs  idiomas de la interfaz de la app si no son los tres. La galería lo avisa y,
  *             si falta el idioma elegido, usa las capturas del primero de la lista.
  *   stack     tecnologías principales
@@ -84,6 +85,7 @@ window.PROJECTS = [
     cat: "life",
     glyph: "帳",
     demo: "demos/kakeibo/?lang={lang}",
+    demoNote: { es: "Demo sin servidor: los datos son inventados y se guardan solo en tu navegador. La app real además sincroniza entre dispositivos y comparte los gastos en pareja a través de Supabase; eso aquí está desactivado.", en: "Serverless demo: the data is made up and stays in your browser. The real app also syncs across devices and shares expenses with a partner through Supabase; that part is switched off here.", ja: "サーバーなしのデモです。データは架空で、このブラウザの中だけに保存されます。実際のアプリはSupabaseを使って端末間の同期やパートナーとの共有もできますが、ここでは無効にしています。" },
     media: {
       phone: true,
       video: "media/kakeibo/kakeibo-{lang}.mp4",
@@ -145,6 +147,7 @@ window.PROJECTS = [
     cat: "tools",
     glyph: "牌",
     demo: "demos/nanikiru/",
+    demoNote: { es: "Demo sin servidor: falta lo que depende de la base de datos, como repasar tus fallos guardados («Repaso», «Mis fallos») y el historial de estadísticas. Problemas, lecciones, partidas y analizador son los de la app completa.", en: "Serverless demo: anything that needs the database is missing, such as reviewing your saved mistakes and the long-term stats history. Problems, lessons, games and the analyzer are the full app.", ja: "サーバーなしのデモです。データベースが必要な機能（保存したミスの復習や成績の履歴など）は使えません。問題・講座・対局・分析は完全版と同じです。" },
     appLangs: ["es"],
     media: {
       video: "media/nanikiru/nanikiru-{lang}.mp4",
@@ -203,6 +206,7 @@ window.PROJECTS = [
     cat: "lang",
     glyph: "あ",
     demo: "demos/flick/libre/",
+    demoNote: { es: "Es la app tal cual: no necesita servidor. Está pensada para el móvil; en el ordenador se desliza arrastrando con el ratón.", en: "This is the app as it is: it doesn't need a server. It's designed for phones; on a computer, flick by dragging with the mouse.", ja: "サーバー不要のアプリをそのまま公開しています。スマホ向けですが、パソコンではマウスのドラッグでフリックできます。" },
     appLangs: ["es"],
     media: {
       phone: true, video: "media/flick/flick-{lang}.mp4",
@@ -232,6 +236,7 @@ window.PROJECTS = [
     cat: "anki",
     glyph: "筆",
     demo: "demos/canvas/?lang={lang}",
+    demoNote: { es: "Es el mismo script de la tarjeta del add-on, pero fuera de Anki: en el add-on real aparece en tus propias tarjetas, con tus mazos, el repaso espaciado de Anki y su configuración.", en: "It's the same card script as the add-on, but outside Anki: the real add-on runs on your own cards, with your decks, Anki's spaced repetition and its settings.", ja: "アドオンと同じカード用スクリプトをAnkiの外で動かしています。実際のアドオンは自分のカード上で、デッキやAnkiの間隔反復、設定と一緒に使えます。" },
     media: {
       video: "media/canvas/canvas-{lang}.mp4",
       shots: ["media/canvas/card-{lang}.jpg", "media/canvas/done-{lang}.jpg", "media/canvas/order-{lang}.jpg", "media/canvas/grid-{lang}.jpg", "media/canvas/check-{lang}.jpg"],
@@ -464,6 +469,7 @@ window.PROJECTS = [
     cat: "tools",
     glyph: "♪",
     demo: "demos/sightread/",
+    demoNote: { es: "Solo falta la reproducción con Spotify, que necesita una cuenta Premium y registrar la web en Spotify. Sin teclado MIDI puedes tocar con el teclado en pantalla; si tienes uno, también funciona en Chrome o Edge.", en: "Only Spotify playback is missing: it needs a Premium account and the site registered with Spotify. Without a MIDI keyboard you can play on the on-screen keyboard; if you have one, it works in Chrome or Edge too.", ja: "Spotifyでの再生だけは使えません（Premiumアカウントとサイトの登録が必要なため）。MIDIキーボードがなくても画面の鍵盤で弾けます。お持ちならChromeやEdgeでそのまま使えます。" },
     appLangs: ["es"],
     media: {
       video: "media/sightread/sightread-{lang}.mp4",

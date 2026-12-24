@@ -20,3 +20,8 @@ Portfolio personal en ES / EN / 日本語. HTML + CSS + JS, sin build: GitHub Pa
 La demo guarda sus datos con el prefijo `kakeibo-demo:` y en la base IndexedDB `kakeibo-demo`, separados de
 cualquier otra app del mismo dominio. Si vuelves a generar `demos/kakeibo/`, aplica el mismo cambio al build y
 a `demo-seed.js`.
+
+### `.nojekyll`
+
+GitHub Pages pasa la web por Jekyll, que ignora todo lo que empieza por `_` (`_next/` de las demos de
+Next.js, `demos/canvas/_kda_strokes.js`). El fichero vacío `.nojekyll` lo desactiva: no lo borres.

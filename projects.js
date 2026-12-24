@@ -402,7 +402,9 @@ window.PROJECTS = [
     media: {
       phone: true,
       video: "media/events/events-{lang}.mp4",
-      shots: ["media/events/events-{lang}.jpg", "media/events/tab-keywords-{lang}.jpg", "media/events/tab-sources-{lang}.jpg"],
+      shots: ["media/events/events-{lang}.jpg", "media/events/topic-{lang}.jpg", "media/events/saved-{lang}.jpg",
+              "media/events/keywords-{lang}.jpg", "media/events/sources-{lang}.jpg", "media/events/settings-{lang}.jpg",
+              "media/events/dark-{lang}.jpg"],
     },
     stack: ["Cloudflare Workers", "Cron Triggers", "D1", "Workers AI", "Web Push", "iCal"],
     es: {

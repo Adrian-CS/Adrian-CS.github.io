@@ -30,6 +30,8 @@
       "btn.code": "Código",
       "btn.demo": "Probar",
       "demo.tag": "Demo en vivo:",
+      "demo.short": "Demo sin servidor · qué incluye",
+      "demo.langOnly": "Solo en {langs}",
       "btn.watch": "Ver en acción",
       "gallery.close": "Cerrar",
       "gallery.prev": "Anterior",
@@ -75,6 +77,8 @@
       "btn.code": "Code",
       "btn.demo": "Try it",
       "demo.tag": "Live demo:",
+      "demo.short": "Serverless demo · what's included",
+      "demo.langOnly": "{langs} only",
       "btn.watch": "See it in action",
       "gallery.close": "Close",
       "gallery.prev": "Previous",
@@ -120,6 +124,8 @@
       "btn.code": "コード",
       "btn.demo": "試す",
       "demo.tag": "デモについて：",
+      "demo.short": "サーバーなしのデモ・内容",
+      "demo.langOnly": "{langs}のみ",
       "btn.watch": "動きを見る",
       "gallery.close": "閉じる",
       "gallery.prev": "前へ",
@@ -189,12 +195,16 @@
   }
 
   // Qué le falta a la demo en vivo y, si la app no tiene el idioma elegido, en cuál está.
-  function demoInfo(p) {
+  function demoInfo(p, compact) {
     if (!p.demo) return "";
     const parts = [];
     if (p.demoNote) parts.push(esc(p.demoNote[lang] || p.demoNote.es));
     if (p.appLangs && !p.appLangs.includes(lang)) parts.push(`<strong>${esc(t("gallery.appLangs").replace("{langs}", langList(p.appLangs)))}</strong>`);
-    return parts.length ? `<p class="demo-info"><span class="demo-info-tag">${t("demo.tag")}</span> ${parts.join(" ")}</p>` : "";
+    if (!parts.length) return "";
+    if (!compact) return `<p class="demo-info"><span class="demo-info-tag">${t("demo.tag")}</span> ${parts.join(" ")}</p>`;
+    // Tarjeta pequeña: una sola línea desplegable, para no estirar la fila entera.
+    const only = p.appLangs && !p.appLangs.includes(lang) ? `<span class="demo-lang">${esc(t("demo.langOnly").replace("{langs}", langList(p.appLangs)))}</span>` : "";
+    return `<details class="demo-info demo-compact"><summary><span class="demo-info-tag">${t("demo.short")}</span>${only}</summary><p>${parts.join(" ")}</p></details>`;
   }
 
   function stack(p, max) {
@@ -241,7 +251,7 @@
       </div>
       <p class="desc">${esc(d.body)}</p>
       ${stack(p, 4)}
-      ${demoInfo(p)}
+      ${demoInfo(p, true)}
       <div class="links">${links(p)}</div>
     </article>`;
   }

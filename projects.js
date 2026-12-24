@@ -148,7 +148,6 @@ window.PROJECTS = [
     glyph: "牌",
     demo: "demos/nanikiru/",
     demoNote: { es: "Demo sin servidor: falta lo que depende de la base de datos, como repasar tus fallos guardados («Repaso», «Mis fallos») y el historial de estadísticas. Problemas, lecciones, partidas y analizador son los de la app completa.", en: "Serverless demo: anything that needs the database is missing, such as reviewing your saved mistakes and the long-term stats history. Problems, lessons, games and the analyzer are the full app.", ja: "サーバーなしのデモです。データベースが必要な機能（保存したミスの復習や成績の履歴など）は使えません。問題・講座・対局・分析は完全版と同じです。" },
-    appLangs: ["es"],
     media: {
       video: "media/nanikiru/nanikiru-{lang}.mp4",
       shots: ["media/nanikiru/problem-{lang}.jpg", "media/nanikiru/result-{lang}.jpg", "media/nanikiru/why-{lang}.jpg", "media/nanikiru/lessons-{lang}.jpg", "media/nanikiru/timed-{lang}.jpg", "media/nanikiru/guided-{lang}.jpg", "media/nanikiru/match-{lang}.jpg", "media/nanikiru/analyze-{lang}.jpg"],
@@ -470,7 +469,6 @@ window.PROJECTS = [
     glyph: "♪",
     demo: "demos/sightread/",
     demoNote: { es: "Solo falta la reproducción con Spotify, que necesita una cuenta Premium y registrar la web en Spotify. Sin teclado MIDI puedes tocar con el teclado en pantalla; si tienes uno, también funciona en Chrome o Edge.", en: "Only Spotify playback is missing: it needs a Premium account and the site registered with Spotify. Without a MIDI keyboard you can play on the on-screen keyboard; if you have one, it works in Chrome or Edge too.", ja: "Spotifyでの再生だけは使えません（Premiumアカウントとサイトの登録が必要なため）。MIDIキーボードがなくても画面の鍵盤で弾けます。お持ちならChromeやEdgeでそのまま使えます。" },
-    appLangs: ["es"],
     media: {
       video: "media/sightread/sightread-{lang}.mp4",
       shots: ["media/sightread/home-{lang}.jpg", "media/sightread/course-{lang}.jpg", "media/sightread/lesson-{lang}.jpg", "media/sightread/result-{lang}.jpg", "media/sightread/bass-{lang}.jpg", "media/sightread/library-{lang}.jpg", "media/sightread/piece-{lang}.jpg", "media/sightread/stats-{lang}.jpg"],

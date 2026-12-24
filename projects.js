@@ -326,7 +326,9 @@ window.PROJECTS = [
     media: {
       phone: true,
       video: "media/kaji/kaji-{lang}.mp4",
-      shots: ["media/kaji/today-{lang}.jpg", "media/kaji/tasks-{lang}.jpg", "media/kaji/form-{lang}.jpg", "media/kaji/trash-{lang}.jpg"],
+      shots: ["media/kaji/today-{lang}.jpg", "media/kaji/quick-{lang}.jpg", "media/kaji/done-{lang}.jpg",
+              "media/kaji/form-{lang}.jpg", "media/kaji/tasks-{lang}.jpg", "media/kaji/trash-{lang}.jpg",
+              "media/kaji/settings-{lang}.jpg"],
     },
     stack: ["React", "Cloudflare Workers", "D1", "Cron", "Web Push", "Passkeys"],
     es: {

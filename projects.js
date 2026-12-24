@@ -298,7 +298,9 @@ window.PROJECTS = [
       phone: true,
       placeholders: true,
       video: "media/nefuda/nefuda-{lang}.mp4",
-      shots: ["media/nefuda/photos-{lang}.jpg", "media/nefuda/series-{lang}.jpg", "media/nefuda/prices-{lang}.jpg", "media/nefuda/alerts-{lang}.jpg"],
+      shots: ["media/nefuda/list-{lang}.jpg", "media/nefuda/search-{lang}.jpg", "media/nefuda/photos-{lang}.jpg",
+              "media/nefuda/series-{lang}.jpg", "media/nefuda/scan-{lang}.jpg", "media/nefuda/item-{lang}.jpg",
+              "media/nefuda/prices-{lang}.jpg", "media/nefuda/alerts-{lang}.jpg"],
     },
     stack: ["React", "Cloudflare Workers", "D1", "R2", "Passkeys", "PWA"],
     es: {

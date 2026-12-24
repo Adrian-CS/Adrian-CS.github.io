@@ -28,7 +28,9 @@ window.PROJECTS = [
     glyph: "한",
     media: {
       video: "media/hangul/hangul-{lang}.mp4",
-      shots: ["media/hangul/home-{lang}.jpg", "media/hangul/typing-{lang}.jpg", "media/hangul/review-{lang}.jpg", "media/hangul/grammar-{lang}.jpg"]
+      shots: ["media/hangul/home-{lang}.jpg", "media/hangul/typing-{lang}.jpg", "media/hangul/study-{lang}.jpg",
+              "media/hangul/review-{lang}.jpg", "media/hangul/grammar-{lang}.jpg", "media/hangul/practice-{lang}.jpg",
+              "media/hangul/reading-{lang}.jpg", "media/hangul/progress-{lang}.jpg"]
     },
     stack: ["Next.js", "TypeScript", "Cloudflare Workers", "D1 + Drizzle", "Chrome MV3", "pnpm monorepo"],
     es: {

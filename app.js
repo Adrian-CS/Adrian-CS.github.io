@@ -9,6 +9,9 @@
     es: {
       "nav.projects": "Proyectos",
       "nav.about": "Sobre mí",
+      "design.classic": "clásico",
+      "design.sumi": "sobrio",
+      "design.label": "Diseño: {name}. Cambiar a {other}",
       "theme.light": "Tema claro",
       "theme.dark": "Tema oscuro",
       "hero.eyebrow": "Portfolio de proyectos",
@@ -58,6 +61,9 @@
     en: {
       "nav.projects": "Projects",
       "nav.about": "About",
+      "design.classic": "classic",
+      "design.sumi": "minimal",
+      "design.label": "Design: {name}. Switch to {other}",
       "theme.light": "Light theme",
       "theme.dark": "Dark theme",
       "hero.eyebrow": "Project portfolio",
@@ -107,6 +113,9 @@
     ja: {
       "nav.projects": "プロジェクト",
       "nav.about": "自己紹介",
+      "design.classic": "クラシック",
+      "design.sumi": "シンプル",
+      "design.label": "デザイン：{name}（{other}に切り替え）",
       "theme.light": "ライトモード",
       "theme.dark": "ダークモード",
       "hero.eyebrow": "ポートフォリオ",
@@ -268,7 +277,19 @@
     const dark = document.documentElement.dataset.theme === "dark";
     const label = t(dark ? "theme.light" : "theme.dark");
     b.setAttribute("aria-label", label); b.title = label;
+    const d = el("design-toggle"); if (!d) return;
+    const classic = document.documentElement.dataset.design === "classic";
+    const dl = t("design.label").replace("{name}", t(classic ? "design.classic" : "design.sumi")).replace("{other}", t(classic ? "design.sumi" : "design.classic"));
+    d.setAttribute("aria-label", dl); d.title = dl;
   }
+  // ── Diseño: sobrio (por defecto) o clásico ──────────────────────────────
+  document.addEventListener("click", e => {
+    if (!e.target.closest("#design-toggle")) return;
+    const root = document.documentElement;
+    if (root.dataset.design === "classic") delete root.dataset.design; else root.dataset.design = "classic";
+    try { localStorage.setItem("design", root.dataset.design || "sumi"); } catch (_) {}
+    themeLabel();
+  });
   document.addEventListener("click", e => {
     if (!e.target.closest("#theme-toggle")) return;
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";

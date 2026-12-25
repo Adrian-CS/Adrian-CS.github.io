@@ -171,6 +171,32 @@ window.PROJECTS = [
   },
   // ───────────── Idiomas ─────────────
   {
+    repo: "yomi-gassen",
+    cat: "lang",
+    glyph: "読",
+    media: {
+      video: "media/yomi/yomi-{lang}.mp4",
+      shots: ["media/yomi/ronda-{lang}.jpg", "media/yomi/movil-{lang}.jpg", "media/yomi/resultado-{lang}.jpg",
+              "media/yomi/repeticion-{lang}.jpg"],
+    },
+    stack: ["C#", ".NET", "ASP.NET Core", "SignalR", "Blazor WebAssembly", "PostgreSQL", "Docker", "Testcontainers"],
+    es: {
+      name: "Yomi Gassen",
+      tagline: "Juego multijugador en tiempo real: sale una palabra en kanji y gana quien antes escriba su lectura.",
+      body: "Se juega en salas con amigos o bots, o en partida rápida contra gente de tu nivel, desde el ordenador (rōmaji) o el móvil (teclado flick). El servidor decide todo, así que no se puede hacer trampa; las partidas se guardan con cada evento para ver repeticiones, y hay clasificaciones por temporada con Glicko-2. Todo en C#, con tests contra un PostgreSQL real y una prueba de carga: 500 jugadores a la vez con respuestas en menos de 2 ms (p95)."
+    },
+    en: {
+      name: "Yomi Gassen",
+      tagline: "Real-time multiplayer game: a word appears in kanji and whoever types its reading first wins.",
+      body: "Play in rooms with friends or bots, or in quick match against players of your level, on a computer (rōmaji) or a phone (flick keyboard). The server decides everything, so cheating isn't possible; every game is saved event by event for replays, and seasonal rankings use Glicko-2. All in C#, tested against a real PostgreSQL, with a load test: 500 players at once with responses under 2 ms (p95)."
+    },
+    ja: {
+      name: "読み合戦",
+      tagline: "リアルタイム対戦ゲーム。漢字の単語が出たら、いちばん早く読みを入力した人の勝ち。",
+      body: "友達やボットと部屋で遊ぶほか、同じくらいの実力の相手とクイックマッチもできます。PCではローマ字、スマホではフリック入力。判定はすべてサーバー側なので不正はできず、対局はイベント単位で保存してリプレイを見られます。シーズンごとのランキングはGlicko-2。すべてC#で書き、本物のPostgreSQLを使ったテストと負荷試験(同時500人でp95の応答2ms未満)を行っています。"
+    }
+  },
+  {
     repo: "KanjiRenshuKen",
     private: true,
     cat: "lang",

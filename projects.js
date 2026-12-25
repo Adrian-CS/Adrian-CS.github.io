@@ -205,25 +205,26 @@ window.PROJECTS = [
     media: {
       phone: true,
       video: "media/kanken/kanken-{lang}.mp4",
-      shots: ["media/kanken/home-{lang}.jpg", "media/kanken/correct-{lang}.jpg", "media/kanken/wrong-{lang}.jpg",
-              "media/kanken/write-{lang}.jpg", "media/kanken/judged-{lang}.jpg", "media/kanken/kanji-{lang}.jpg",
-              "media/kanken/yoji-{lang}.jpg", "media/kanken/sources-{lang}.jpg"],
+      shots: ["media/kanken/home-{lang}.jpg", "media/kanken/correct-{lang}.jpg", "media/kanken/game-play-{lang}.jpg",
+              "media/kanken/game-result-{lang}.jpg", "media/kanken/write-{lang}.jpg", "media/kanken/judged-{lang}.jpg",
+              "media/kanken/wrong-{lang}.jpg", "media/kanken/kanji-{lang}.jpg", "media/kanken/yoji-{lang}.jpg",
+              "media/kanken/sources-{lang}.jpg"],
     },
     stack: ["Next.js", "TypeScript", "PWA offline", "FSRS", "pdf.js"],
     es: {
       name: "Kanken Renshū",
       tagline: "Práctica para el Kanji Kentei, el examen japonés de kanji (niveles 10 a 2).",
-      body: "El Kanji Kentei es un examen oficial de Japón que certifica el dominio de los kanji, con niveles del 10 (el más fácil) al 1. Esta app para el móvil sirve para practicar del 10 al 2 y funciona sin conexión. Todas las preguntas salen solo de los PDF oficiales, extraídas con scripts que se detienen si algún dato no cuadra. Nada está generado con IA, y un test lo comprueba."
+      body: "El Kanji Kentei es un examen oficial de Japón que certifica el dominio de los kanji, con niveles del 10 (el más fácil) al 1. Esta app para el móvil sirve para practicar del 10 al 2 y funciona sin conexión. Todas las preguntas salen solo de los PDF oficiales, extraídas con scripts que se detienen si algún dato no cuadra. Nada está generado con IA, y un test lo comprueba. Incluye 早読み, un juego contra reloj en el que escribes la lectura en kana o rōmaji, por nivel del Kanken o del JLPT."
     },
     en: {
       name: "Kanken Renshū",
       tagline: "Practice app for the Kanji Kentei, Japan's kanji exam (levels 10 to 2).",
-      body: "The Kanji Kentei is an official Japanese exam that certifies kanji knowledge, with levels from 10 (easiest) to 1. This phone app lets you practise levels 10 to 2 and works offline. Every question comes only from the official PDFs, extracted by scripts that stop if any check fails. Nothing is AI-generated, and a test enforces it."
+      body: "The Kanji Kentei is an official Japanese exam that certifies kanji knowledge, with levels from 10 (easiest) to 1. This phone app lets you practise levels 10 to 2 and works offline. Every question comes only from the official PDFs, extracted by scripts that stop if any check fails. Nothing is AI-generated, and a test enforces it. It includes 早読み, a timed game where you type the reading in kana or rōmaji, by Kanken or JLPT level."
     },
     ja: {
       name: "漢検練習",
       tagline: "日本漢字能力検定(10級〜2級)の対策アプリ。",
-      body: "オフラインで使えるスマホ向けの漢検対策アプリです。問題データはすべて公式PDFのみから抽出し、整合性チェックに一つでも通らなければスクリプトが止まります。AI生成のデータは一切なく、テストでそれを保証しています。"
+      body: "オフラインで使えるスマホ向けの漢検対策アプリです。問題データはすべて公式PDFのみから抽出し、整合性チェックに一つでも通らなければスクリプトが止まります。AI生成のデータは一切なく、テストでそれを保証しています。漢検またはJLPTのレベル別に、かなやローマ字で読みを入力するタイムアタック「早読み」も入っています。"
     }
   },
   {

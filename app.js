@@ -377,6 +377,7 @@
     g.querySelector(".g-note").textContent = [
       missing ? t("gallery.appLangs").replace("{langs}", langList(p.appLangs)) : m.video ? t("gallery.note") : "",
       m.placeholders ? t("gallery.placeholders") : "",
+      m.note ? m.note[lang] || m.note.en : "",
     ].filter(Boolean).join(lang === "ja" ? "" : " ");
     if (!g.open) g.showModal();
     showSlide(0);

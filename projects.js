@@ -13,6 +13,7 @@
  *               { video: "media/x/x-{lang}.mp4", shots: ["media/x/a-{lang}.jpg", …], phone: true }
  *             La primera captura hace de portada en «Destacados».
  *   media.placeholders  true si las imágenes de productos son ilustraciones genéricas (la galería lo avisa)
+ *   media.note  {es,en,ja} aviso propio de la galería de ese proyecto (opcional)
  *   demoNote  {es,en,ja} qué le falta a la demo en vivo respecto a la app real y por qué (opcional).
  *   appLangs  idiomas de la interfaz de la app si no son los tres. La galería lo avisa y,
  *             si falta el idioma elegido, usa las capturas del primero de la lista.
@@ -29,26 +30,28 @@ window.PROJECTS = [
     glyph: "한",
     media: {
       video: "media/hangul/hangul-{lang}.mp4",
-      shots: ["media/hangul/home-{lang}.jpg", "media/hangul/typing-{lang}.jpg", "media/hangul/study-{lang}.jpg",
+      note: { es: "La canción es una letra escrita para la demo y, por derechos de autor, el vídeo de YouTube del karaoke está sustituido por una animación.", en: "The song's lyrics were written for the demo and, for copyright reasons, the karaoke's YouTube video is replaced by an animation.", ja: "曲の歌詞はデモ用に書いたもので、著作権に配慮し、カラオケのYouTube動画はアニメーションに置き換えています。" },
+      shots: ["media/hangul/home-{lang}.jpg", "media/hangul/typing-{lang}.jpg",
               "media/hangul/review-{lang}.jpg", "media/hangul/grammar-{lang}.jpg", "media/hangul/practice-{lang}.jpg",
               "media/hangul/reading-{lang}.jpg", "media/hangul/analysis-{lang}.jpg", "media/hangul/analysis-missing-{lang}.jpg",
-              "media/hangul/analysis-words-{lang}.jpg", "media/hangul/progress-{lang}.jpg"]
+              "media/hangul/analysis-words-{lang}.jpg", "media/hangul/karaoke-{lang}.jpg", "media/hangul/karaoke-word-{lang}.jpg",
+              "media/hangul/shadowing-{lang}.jpg", "media/hangul/dictation-{lang}.jpg", "media/hangul/progress-{lang}.jpg"]
     },
     stack: ["Next.js", "TypeScript", "Cloudflare Workers", "D1 + Drizzle", "Chrome MV3", "pnpm monorepo"],
     es: {
       name: "Hangul Trainer",
       tagline: "App web para aprender coreano: teclear, leer y gramática.",
-      body: "Para quien está aprendiendo coreano. Enseña a escribir con el teclado coreano sin mirar, mide y mejora la velocidad de lectura y prepara el TOPIK (el examen oficial de coreano) con gramática y vocabulario que se repasan justo antes de olvidarlos. Si pegas la letra de una canción o un texto, la analiza palabra a palabra: qué porcentaje entiendes, qué palabras te faltan por nivel TOPIK (y las añade al repaso de una vez) y cada frase con su pronunciación y las terminaciones enlazadas a su punto de gramática. Por dentro: un motor propio en TypeScript que compone las sílabas coreanas letra a letra, la web en Cloudflare Workers y una extensión de Chrome. Solo se publica una versión nueva si pasan los tests."
+      body: "Para quien está aprendiendo coreano. Enseña a escribir con el teclado coreano sin mirar, mide y mejora la velocidad de lectura y prepara el TOPIK (el examen oficial de coreano) con gramática y vocabulario que se repasan justo antes de olvidarlos. Tiene modo karaoke: pegas la letra de una canción y el vídeo de YouTube, y cada línea se resalta al ritmo de la música; si mantienes pulsada una palabra ves qué significa y puedes guardarla para estudiarla. Con el mismo vídeo practicas línea a línea, repitiéndola en voz alta más despacio (shadowing) o escribiendo lo que oyes (dictado), que te señala qué sonidos confundiste. También analiza la letra palabra a palabra: qué porcentaje entiendes, qué palabras te faltan por nivel TOPIK (y las añade al repaso de una vez) y cada frase con su pronunciación y las terminaciones enlazadas a su punto de gramática. Por dentro: un motor propio en TypeScript que compone las sílabas coreanas letra a letra, la web en Cloudflare Workers y una extensión de Chrome. Solo se publica una versión nueva si pasan los tests."
     },
     en: {
       name: "Hangul Trainer",
       tagline: "Web app for learning Korean: typing, reading and grammar.",
-      body: "For people learning Korean. It teaches you to touch-type on the Korean keyboard, measures and improves your reading speed, and prepares you for the TOPIK (the official Korean exam) with grammar and vocabulary that come back for review just before you'd forget them. Paste the lyrics of a song or any text and it breaks it down word by word: how much of it you understand, which words you're missing by TOPIK level (added to your reviews in one go), and every line with its pronunciation and its endings linked to the matching grammar point. Under the hood: a hand-written TypeScript engine that builds Korean syllables letter by letter, a web app on Cloudflare Workers and a Chrome extension. A new version only goes live if the tests pass."
+      body: "For people learning Korean. It teaches you to touch-type on the Korean keyboard, measures and improves your reading speed, and prepares you for the TOPIK (the official Korean exam) with grammar and vocabulary that come back for review just before you'd forget them. It has a karaoke mode: paste a song's lyrics and its YouTube video, and each line lights up in time with the music; hold a word to see what it means and save it for study. With the same video you practise line by line, repeating it aloud at a slower speed (shadowing) or writing down what you hear (dictation), which shows which sounds you mixed up. It also breaks the lyrics down word by word: how much of it you understand, which words you're missing by TOPIK level (added to your reviews in one go), and every line with its pronunciation and its endings linked to the matching grammar point. Under the hood: a hand-written TypeScript engine that builds Korean syllables letter by letter, a web app on Cloudflare Workers and a Chrome extension. A new version only goes live if the tests pass."
     },
     ja: {
       name: "Hangul Trainer",
       tagline: "韓国語を学ぶためのWebアプリ:タイピング・読解・文法。",
-      body: "韓国語の学習者向け。韓国語キーボードのブラインドタッチを覚え、読むスピードを測って伸ばし、TOPIK(韓国語の公式検定)に向けて文法と語彙を学べます。復習は忘れかけた頃に自動で出題されます。歌詞や文章を貼り付けると一語ずつ分析し、理解できる割合、TOPIKレベル別の知らない単語(まとめて復習に追加可能)、各行の発音と文法項目にリンクした語尾を表示します。中身は、ハングルを一字ずつ組み立てる自作のTypeScriptエンジン、Cloudflare Workers上のWebアプリ、Chrome拡張。テストに通った場合だけ新しい版が公開されます。"
+      body: "韓国語の学習者向け。韓国語キーボードのブラインドタッチを覚え、読むスピードを測って伸ばし、TOPIK(韓国語の公式検定)に向けて文法と語彙を学べます。復習は忘れかけた頃に自動で出題されます。カラオケモードでは、歌詞とYouTube動画を登録すると曲に合わせて行がハイライトされ、単語を長押しすると意味を確認して学習用に保存できます。同じ動画で一行ずつ、速度を落として声に出して繰り返す(シャドーイング)か、聞こえたとおりに書き取る(ディクテーション)練習ができ、聞き間違えた音を教えてくれます。歌詞を一語ずつ分析し、理解できる割合、TOPIKレベル別の知らない単語(まとめて復習に追加可能)、各行の発音と文法項目にリンクした語尾を表示します。中身は、ハングルを一字ずつ組み立てる自作のTypeScriptエンジン、Cloudflare Workers上のWebアプリ、Chrome拡張。テストに通った場合だけ新しい版が公開されます。"
     }
   },
   {

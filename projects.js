@@ -441,25 +441,26 @@ window.PROJECTS = [
     media: {
       phone: true,
       video: "media/events/events-{lang}.mp4",
-      shots: ["media/events/events-{lang}.jpg", "media/events/topic-{lang}.jpg", "media/events/saved-{lang}.jpg",
+      shots: ["media/events/events-{lang}.jpg", "media/events/tickets-{lang}.jpg", "media/events/tickets-draft-{lang}.jpg",
+              "media/events/topic-{lang}.jpg", "media/events/saved-{lang}.jpg",
               "media/events/keywords-{lang}.jpg", "media/events/sources-{lang}.jpg", "media/events/settings-{lang}.jpg",
               "media/events/dark-{lang}.jpg"],
     },
-    stack: ["Cloudflare Workers", "Cron Triggers", "D1", "Workers AI", "Web Push", "iCal"],
+    stack: ["Cloudflare Workers", "Cron Triggers", "D1", "Workers AI", "Web Push", "Discord", "iCal"],
     es: {
       name: "Event Alerts",
       tagline: "Avisos de los eventos de Tokio que te interesan: conciertos, tiendas temporales, cafés temáticos…",
-      body: "Cada hora revisa webs y noticias de eventos, se queda con los que coinciden con tus palabras clave y tu zona, y una IA los clasifica sin salir de la cuota gratuita. Te avisa con una notificación en el móvil y genera un calendario al que puedes suscribirte. Solo se publica una versión nueva si pasan los tests (GitHub Actions)."
+      body: "Cada hora revisa webs y noticias de eventos, se queda con los que coinciden con tus palabras clave y tu zona, y una IA los clasifica sin salir de la cuota gratuita. Te avisa con una notificación en el móvil y genera un calendario al que puedes suscribirte. También sigue los plazos de las entradas (sorteos del club de fans, venta general…): la IA los saca de la web del evento, tú los confirmas y te recuerda cuándo abre, cuándo cierra, el resultado y el pago. Solo se publica una versión nueva si pasan los tests (GitHub Actions)."
     },
     en: {
       name: "Event Alerts",
       tagline: "Alerts for the Tokyo events you care about: concerts, pop-up shops, themed cafés…",
-      body: "Every hour it checks event websites and news, keeps the ones matching your keywords and area, and an AI classifies them without leaving the free quota. It notifies you on your phone and publishes a calendar you can subscribe to. A new version only goes live if the tests pass (GitHub Actions)."
+      body: "Every hour it checks event websites and news, keeps the ones matching your keywords and area, and an AI classifies them without leaving the free quota. It notifies you on your phone and publishes a calendar you can subscribe to. It also tracks ticket deadlines (fan-club lotteries, general sale…): the AI pulls them from the event page, you confirm them, and it reminds you when entries open and close, results day and the payment deadline. A new version only goes live if the tests pass (GitHub Actions)."
     },
     ja: {
       name: "Event Alerts",
       tagline: "東京のライブ、ポップアップストア、コラボカフェなど、気になるイベントを知らせるアプリ。",
-      body: "1時間ごとにイベント情報のサイトやニュースを確認し、登録したキーワードとエリアに合うものを残して、無料枠の範囲内でAIが分類します。スマホに通知し、購読できるカレンダーも配信します。テストが通った時だけGitHub Actionsで公開されます。"
+      body: "1時間ごとにイベント情報のサイトやニュースを確認し、登録したキーワードとエリアに合うものを残して、無料枠の範囲内でAIが分類します。スマホに通知し、購読できるカレンダーも配信します。チケットの締切(FC先行・一般発売など)も管理でき、AIがイベントページから日程を読み取り、確認したものについて受付開始・締切・当落発表・入金期限を知らせます。テストが通った時だけGitHub Actionsで公開されます。"
     }
   },
   {

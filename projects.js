@@ -437,6 +437,29 @@ window.PROJECTS = [
   },
   // ───────────── Herramientas ─────────────
   {
+    // Repo pendiente de subir: nombre provisional; cuando exista, poner su nombre, quitar private y añadir stack y capturas.
+    repo: "playlist-converter",
+    private: true,
+    cat: "tools",
+    glyph: "♪",
+    stack: [],
+    es: {
+      name: "YouTube ⇄ Spotify",
+      tagline: "Pasa listas de reproducción de YouTube a Spotify y al revés.",
+      body: "Convierte una lista de reproducción de YouTube en una de Spotify, o una de Spotify en una de YouTube. También crea la lista a partir de un texto con canciones, una por línea."
+    },
+    en: {
+      name: "YouTube ⇄ Spotify",
+      tagline: "Moves playlists from YouTube to Spotify and back.",
+      body: "Turns a YouTube playlist into a Spotify one, or a Spotify playlist into a YouTube one. It can also build the playlist from a plain text list of songs, one per line."
+    },
+    ja: {
+      name: "YouTube ⇄ Spotify",
+      tagline: "YouTubeとSpotifyの間でプレイリストを移せるツール。",
+      body: "YouTubeのプレイリストをSpotifyに、SpotifyのプレイリストをYouTubeに変換します。1行に1曲ずつ書いたテキストからプレイリストを作ることもできます。"
+    }
+  },
+  {
     repo: "otashuchi",
     private: true,
     cat: "tools",

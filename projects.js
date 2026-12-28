@@ -235,9 +235,8 @@ window.PROJECTS = [
     repo: "flick-renshu",
     cat: "lang",
     glyph: "あ",
-    demo: "demos/flick/",
+    demo: "demos/flick/?lang={lang}",
     demoNote: { es: "Es la app tal cual: no necesita servidor. Está pensada para el móvil; en el ordenador se desliza arrastrando con el ratón.", en: "This is the app as it is: it doesn't need a server. It's designed for phones; on a computer, flick by dragging with the mouse.", ja: "サーバー不要のアプリをそのまま公開しています。スマホ向けですが、パソコンではマウスのドラッグでフリックできます。" },
-    appLangs: ["es"],
     media: {
       phone: true, video: "media/flick/flick-{lang}.mp4",
       shots: ["media/flick/home-{lang}.jpg", "media/flick/lessons-{lang}.jpg", "media/flick/lessons2-{lang}.jpg", "media/flick/session-{lang}.jpg", "media/flick/summary-{lang}.jpg", "media/flick/textpractice-{lang}.jpg", "media/flick/karaoke-{lang}.jpg", "media/flick/progress-{lang}.jpg", "media/flick/heatmap-{lang}.jpg", "media/flick/libre-{lang}.jpg"],

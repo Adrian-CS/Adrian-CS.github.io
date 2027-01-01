@@ -437,26 +437,37 @@ window.PROJECTS = [
   },
   // ───────────── Herramientas ─────────────
   {
-    // Repo pendiente de subir: nombre provisional; cuando exista, poner su nombre, quitar private y añadir stack y capturas.
-    repo: "playlist-converter",
+    repo: "SpotiYoutubePlaylist",
     private: true,
     cat: "tools",
     glyph: "♪",
-    stack: [],
+    appLangs: ["es"],
+    media: {
+      video: "media/playlist/playlist-{lang}.mp4",
+      shots: ["media/playlist/pasar-{lang}.jpg", "media/playlist/conectar-{lang}.jpg",
+              "media/playlist/youtube-a-spotify-{lang}.jpg", "media/playlist/texto-{lang}.jpg",
+              "media/playlist/limite-{lang}.jpg", "media/playlist/terminar-{lang}.jpg"],
+      note: {
+        es: "Grabado con las cuentas de Spotify y YouTube simuladas y canciones inventadas.",
+        en: "Recorded with simulated Spotify and YouTube accounts and made-up songs.",
+        ja: "SpotifyとYouTubeのアカウントは模擬、曲名は架空のものを使って録画しています。"
+      }
+    },
+    stack: ["Python", "CustomTkinter", "Spotify Web API", "YouTube Data API", "ytmusicapi", "OAuth 2.0", "PyInstaller", "GitHub Actions"],
     es: {
-      name: "YouTube ⇄ Spotify",
-      tagline: "Pasa listas de reproducción de YouTube a Spotify y al revés.",
-      body: "Convierte una lista de reproducción de YouTube en una de Spotify, o una de Spotify en una de YouTube. También crea la lista a partir de un texto con canciones, una por línea."
+      name: "Playlist Converter",
+      tagline: "App de escritorio que pasa playlists de Spotify a YouTube y al revés, o las crea desde una lista de texto.",
+      body: "Inicias sesión en las dos cuentas desde el navegador y eliges una playlist: la app busca cada canción en el otro servicio y puntúa cada resultado por título, artista y duración, limpiando «Official MV», «feat.» y similares. Las coincidencias dudosas se señalan y se añaden solo si quieres, y cada conversión deja un informe en CSV. También muestra cualquier playlist como texto (Artista - Canción) para copiarla o guardarla, y crea playlists a partir de una lista escrita. Si YouTube llega a su límite diario, guarda lo que falta para terminarlo otro día. Las sesiones se guardan en el almacén seguro del sistema, y GitHub Actions compila los instaladores de Windows y Mac."
     },
     en: {
-      name: "YouTube ⇄ Spotify",
-      tagline: "Moves playlists from YouTube to Spotify and back.",
-      body: "Turns a YouTube playlist into a Spotify one, or a Spotify playlist into a YouTube one. It can also build the playlist from a plain text list of songs, one per line."
+      name: "Playlist Converter",
+      tagline: "Desktop app that moves playlists from Spotify to YouTube and back, or builds them from a text list.",
+      body: "You sign in to both accounts in the browser and pick a playlist: the app looks up each song on the other service and scores every result by title, artist and duration, stripping things like “Official MV” and “feat.”. Doubtful matches are flagged and only added if you want them, and every conversion leaves a CSV report. It can also show any playlist as plain text (Artist - Song) to copy or save, and build a playlist from a typed list. If YouTube hits its daily limit, it saves what is left so you can finish another day. Sessions are kept in the operating system's secure store, and GitHub Actions builds the Windows and Mac installers."
     },
     ja: {
-      name: "YouTube ⇄ Spotify",
-      tagline: "YouTubeとSpotifyの間でプレイリストを移せるツール。",
-      body: "YouTubeのプレイリストをSpotifyに、SpotifyのプレイリストをYouTubeに変換します。1行に1曲ずつ書いたテキストからプレイリストを作ることもできます。"
+      name: "Playlist Converter",
+      tagline: "SpotifyとYouTubeの間でプレイリストを移したり、テキストの曲リストから作ったりできるデスクトップアプリ。",
+      body: "ブラウザで両方のアカウントにログインしてプレイリストを選ぶと、各曲をもう一方のサービスで検索し、タイトル・アーティスト・再生時間で候補を採点します（「Official MV」や「feat.」などは除いて比較）。自信のない一致は印を付け、希望した場合だけ追加します。変換のたびにCSVのレポートを残します。どのプレイリストも「アーティスト - 曲名」のテキストとして表示でき、コピーや保存も可能。書いたリストからプレイリストを作ることもできます。YouTubeの1日の上限に達した場合は残りを保存し、後日続きから追加できます。ログイン情報はOSの安全な保管場所に保存し、WindowsとMacのインストーラーはGitHub Actionsでビルドしています。"
     }
   },
   {
